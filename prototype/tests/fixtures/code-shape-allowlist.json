@@ -1,0 +1,894 @@
+{
+  "description": "WP-04 R5-3 code-shape allowlist: prototype/src code files that broke the rules (at most 500 lines, no code line over 120 characters after string literals, template literals and JSX text are removed) when R5 landed. Only shrinks: lines and longCodeLines may only stay or fall, must be lowered when the file shrinks, an entry is removed when its file meets the rules, and no file is added (tests/code-shape.test.mjs, scripts/code-shape.mjs).",
+  "createdBy": "prototype/review-evidence/wp04/R5/make-allowlist.mjs",
+  "files": {
+    "prototype/src/BankReconciliationPanel.jsx": {
+      "lines": 526,
+      "longCodeLines": 0,
+      "reason": "526 行，超过 500 行",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）"
+    },
+    "prototype/src/ComplianceConfigurationPanel.jsx": {
+      "lines": 624,
+      "longCodeLines": 0,
+      "reason": "624 行，超过 500 行",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）"
+    },
+    "prototype/src/ComplianceFilingPanel.jsx": {
+      "lines": 305,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/ContractPanel.jsx": {
+      "lines": 671,
+      "longCodeLines": 0,
+      "reason": "671 行，超过 500 行",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）"
+    },
+    "prototype/src/CountBlindPanel.jsx": {
+      "lines": 734,
+      "longCodeLines": 0,
+      "reason": "734 行，超过 500 行",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）"
+    },
+    "prototype/src/DashboardPanel.jsx": {
+      "lines": 539,
+      "longCodeLines": 2,
+      "reason": "539 行，超过 500 行；2 行超过 120 字符的代码行，均为注释（2 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/ExportTradePanel.jsx": {
+      "lines": 513,
+      "longCodeLines": 0,
+      "reason": "513 行，超过 500 行",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）"
+    },
+    "prototype/src/HazardPanel.jsx": {
+      "lines": 510,
+      "longCodeLines": 0,
+      "reason": "510 行，超过 500 行",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）"
+    },
+    "prototype/src/ImportPanel.jsx": {
+      "lines": 1078,
+      "longCodeLines": 0,
+      "reason": "1078 行，超过 500 行",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）"
+    },
+    "prototype/src/InventoryControlPanels.jsx": {
+      "lines": 852,
+      "longCodeLines": 0,
+      "reason": "852 行，超过 500 行",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）"
+    },
+    "prototype/src/MasterReviewPanel.jsx": {
+      "lines": 137,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/MrpRunPanel.jsx": {
+      "lines": 527,
+      "longCodeLines": 0,
+      "reason": "527 行，超过 500 行",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）"
+    },
+    "prototype/src/ProductionControlPanel.jsx": {
+      "lines": 207,
+      "longCodeLines": 2,
+      "reason": "2 行超过 120 字符的代码行，均为注释（2 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/ProductionDetailPanels.jsx": {
+      "lines": 201,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/RecallControlPanel.jsx": {
+      "lines": 353,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/RecipeReleasePanel.jsx": {
+      "lines": 533,
+      "longCodeLines": 1,
+      "reason": "533 行，超过 500 行；1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/ResearchPanel.jsx": {
+      "lines": 873,
+      "longCodeLines": 0,
+      "reason": "873 行，超过 500 行",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）"
+    },
+    "prototype/src/SalesPanel.jsx": {
+      "lines": 831,
+      "longCodeLines": 0,
+      "reason": "831 行，超过 500 行",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）"
+    },
+    "prototype/src/StockPanel.jsx": {
+      "lines": 615,
+      "longCodeLines": 0,
+      "reason": "615 行，超过 500 行",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）"
+    },
+    "prototype/src/StorageControlPanels.jsx": {
+      "lines": 1045,
+      "longCodeLines": 0,
+      "reason": "1045 行，超过 500 行",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）"
+    },
+    "prototype/src/StrainSeedPanels.jsx": {
+      "lines": 232,
+      "longCodeLines": 2,
+      "reason": "2 行超过 120 字符的代码行，均为注释（2 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/VariancePanel.jsx": {
+      "lines": 565,
+      "longCodeLines": 0,
+      "reason": "565 行，超过 500 行",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）"
+    },
+    "prototype/src/adapters/storage.mjs": {
+      "lines": 179,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/command/control.mjs": {
+      "lines": 183,
+      "longCodeLines": 4,
+      "reason": "4 行超过 120 字符的代码行，均为注释（4 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/command/lifecycle.mjs": {
+      "lines": 701,
+      "longCodeLines": 8,
+      "reason": "701 行，超过 500 行；8 行超过 120 字符的代码行，均为注释（2 行整行注释、6 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/command/outsourcing.mjs": {
+      "lines": 123,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/command/preflight.mjs": {
+      "lines": 552,
+      "longCodeLines": 14,
+      "reason": "552 行，超过 500 行；14 行超过 120 字符的代码行，均为注释（3 行整行注释、11 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/command/production.mjs": {
+      "lines": 533,
+      "longCodeLines": 4,
+      "reason": "533 行，超过 500 行；4 行超过 120 字符的代码行，均为注释（1 行整行注释、3 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/command/quality.mjs": {
+      "lines": 245,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/command/settlement.mjs": {
+      "lines": 73,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/dashboard.mjs": {
+      "lines": 658,
+      "longCodeLines": 1,
+      "reason": "658 行，超过 500 行；1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/demo-state.mjs": {
+      "lines": 782,
+      "longCodeLines": 5,
+      "reason": "782 行，超过 500 行；5 行超过 120 字符的代码行，均为注释（4 行整行注释、1 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain-panels/AssetPanel.jsx": {
+      "lines": 645,
+      "longCodeLines": 0,
+      "reason": "645 行，超过 500 行",
+      "takeover": "WP04-R3-L1：主体是单个函数组件，不改函数体不能再拆；抽子组件须按 R2 的焦点/弹窗规则单独验收"
+    },
+    "prototype/src/domain-panels/ConfigurationPanel.jsx": {
+      "lines": 2356,
+      "longCodeLines": 10,
+      "reason": "2356 行，超过 500 行；10 行超过 120 字符的代码行，均为注释（10 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R3-L1：主体是单个函数组件，不改函数体不能再拆；抽子组件须按 R2 的焦点/弹窗规则单独验收；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain-panels/CostPanel.jsx": {
+      "lines": 847,
+      "longCodeLines": 1,
+      "reason": "847 行，超过 500 行；1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R3-L1：主体是单个函数组件，不改函数体不能再拆；抽子组件须按 R2 的焦点/弹窗规则单独验收；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain-panels/LedgerPanel.jsx": {
+      "lines": 679,
+      "longCodeLines": 1,
+      "reason": "679 行，超过 500 行；1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R3-L1：主体是单个函数组件，不改函数体不能再拆；抽子组件须按 R2 的焦点/弹窗规则单独验收；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain-panels/PurchasingPanel.jsx": {
+      "lines": 634,
+      "longCodeLines": 0,
+      "reason": "634 行，超过 500 行",
+      "takeover": "WP04-R3-L1：主体是单个函数组件，不改函数体不能再拆；抽子组件须按 R2 的焦点/弹窗规则单独验收"
+    },
+    "prototype/src/domain-panels/TreasuryPanel.jsx": {
+      "lines": 970,
+      "longCodeLines": 0,
+      "reason": "970 行，超过 500 行",
+      "takeover": "WP04-R3-L1：主体是单个函数组件，不改函数体不能再拆；抽子组件须按 R2 的焦点/弹窗规则单独验收"
+    },
+    "prototype/src/domain/allocation-basis.mjs": {
+      "lines": 473,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/assets.mjs": {
+      "lines": 851,
+      "longCodeLines": 6,
+      "reason": "851 行，超过 500 行；6 行超过 120 字符的代码行，均为注释（5 行整行注释、1 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/bank-reconciliation.mjs": {
+      "lines": 685,
+      "longCodeLines": 0,
+      "reason": "685 行，超过 500 行",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）"
+    },
+    "prototype/src/domain/batch-numbering.mjs": {
+      "lines": 71,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/budget.mjs": {
+      "lines": 1133,
+      "longCodeLines": 3,
+      "reason": "1133 行，超过 500 行；3 行超过 120 字符的代码行，均为注释（2 行整行注释、1 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/business-acceptance.mjs": {
+      "lines": 213,
+      "longCodeLines": 2,
+      "reason": "2 行超过 120 字符的代码行，均为注释（2 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/changeover-wait.mjs": {
+      "lines": 73,
+      "longCodeLines": 2,
+      "reason": "2 行超过 120 字符的代码行，均为注释（2 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/cleaning-standard.mjs": {
+      "lines": 658,
+      "longCodeLines": 0,
+      "reason": "658 行，超过 500 行",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）"
+    },
+    "prototype/src/domain/commercial-configuration.mjs": {
+      "lines": 461,
+      "longCodeLines": 5,
+      "reason": "5 行超过 120 字符的代码行，均为注释（4 行整行注释、1 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/compliance-configuration.mjs": {
+      "lines": 982,
+      "longCodeLines": 3,
+      "reason": "982 行，超过 500 行；3 行超过 120 字符的代码行，均为注释（2 行整行注释、1 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/configuration-rules.mjs": {
+      "lines": 341,
+      "longCodeLines": 3,
+      "reason": "3 行超过 120 字符的代码行，均为注释（2 行整行注释、1 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/configuration.mjs": {
+      "lines": 2220,
+      "longCodeLines": 15,
+      "reason": "2220 行，超过 500 行；15 行超过 120 字符的代码行，均为注释（5 行整行注释、10 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/continuous-measurement.mjs": {
+      "lines": 69,
+      "longCodeLines": 4,
+      "reason": "4 行超过 120 字符的代码行，均为注释（4 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/contracts.mjs": {
+      "lines": 767,
+      "longCodeLines": 0,
+      "reason": "767 行，超过 500 行",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）"
+    },
+    "prototype/src/domain/cost-adjustments.mjs": {
+      "lines": 210,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/cost-allocation.mjs": {
+      "lines": 310,
+      "longCodeLines": 2,
+      "reason": "2 行超过 120 字符的代码行，均为注释（2 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/count-scope.mjs": {
+      "lines": 245,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/dashboard-kpi.mjs": {
+      "lines": 232,
+      "longCodeLines": 5,
+      "reason": "5 行超过 120 字符的代码行，均为注释（5 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/demo-resource-fit.mjs": {
+      "lines": 80,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/document-create.mjs": {
+      "lines": 254,
+      "longCodeLines": 5,
+      "reason": "5 行超过 120 字符的代码行，均为注释（4 行整行注释、1 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/document-edit.mjs": {
+      "lines": 690,
+      "longCodeLines": 7,
+      "reason": "690 行，超过 500 行；7 行超过 120 字符的代码行，均为注释（3 行整行注释、4 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/document-model.mjs": {
+      "lines": 883,
+      "longCodeLines": 7,
+      "reason": "883 行，超过 500 行；7 行超过 120 字符的代码行，均为注释（6 行整行注释、1 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/enterprise-parameters.mjs": {
+      "lines": 45,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/execution-helpers.mjs": {
+      "lines": 244,
+      "longCodeLines": 2,
+      "reason": "2 行超过 120 字符的代码行，均为注释（2 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/export-trade.mjs": {
+      "lines": 589,
+      "longCodeLines": 1,
+      "reason": "589 行，超过 500 行；1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/f8d-configuration.mjs": {
+      "lines": 53,
+      "longCodeLines": 4,
+      "reason": "4 行超过 120 字符的代码行，均为注释（3 行整行注释、1 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/finance-policy.mjs": {
+      "lines": 311,
+      "longCodeLines": 3,
+      "reason": "3 行超过 120 字符的代码行，均为注释（3 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/finish-trace.mjs": {
+      "lines": 64,
+      "longCodeLines": 7,
+      "reason": "7 行超过 120 字符的代码行，均为注释（7 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/hazard.mjs": {
+      "lines": 607,
+      "longCodeLines": 1,
+      "reason": "607 行，超过 500 行；1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/imports.mjs": {
+      "lines": 1112,
+      "longCodeLines": 2,
+      "reason": "1112 行，超过 500 行；2 行超过 120 字符的代码行，均为注释（2 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/integration.mjs": {
+      "lines": 245,
+      "longCodeLines": 3,
+      "reason": "3 行超过 120 字符的代码行，均为注释（2 行整行注释、1 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/interface-investigation.mjs": {
+      "lines": 195,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/interface-routing.mjs": {
+      "lines": 275,
+      "longCodeLines": 5,
+      "reason": "5 行超过 120 字符的代码行，均为注释（5 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/inventory.mjs": {
+      "lines": 537,
+      "longCodeLines": 1,
+      "reason": "537 行，超过 500 行；1 行超过 120 字符的代码行，均为注释（1 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/invoice-match-availability.mjs": {
+      "lines": 58,
+      "longCodeLines": 5,
+      "reason": "5 行超过 120 字符的代码行，均为注释（5 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/ledger.mjs": {
+      "lines": 869,
+      "longCodeLines": 4,
+      "reason": "869 行，超过 500 行；4 行超过 120 字符的代码行，均为注释（3 行整行注释、1 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/lims-inbound.mjs": {
+      "lines": 98,
+      "longCodeLines": 2,
+      "reason": "2 行超过 120 字符的代码行，均为注释（2 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/master-data-configuration.mjs": {
+      "lines": 444,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/master-references.mjs": {
+      "lines": 268,
+      "longCodeLines": 2,
+      "reason": "2 行超过 120 字符的代码行，均为注释（2 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/material-coding.mjs": {
+      "lines": 482,
+      "longCodeLines": 2,
+      "reason": "2 行超过 120 字符的代码行，均为注释（2 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/material-impact.mjs": {
+      "lines": 563,
+      "longCodeLines": 1,
+      "reason": "563 行，超过 500 行；1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/material-recovery.mjs": {
+      "lines": 291,
+      "longCodeLines": 5,
+      "reason": "5 行超过 120 字符的代码行，均为注释（5 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/migration-structure.mjs": {
+      "lines": 105,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/migration-template.mjs": {
+      "lines": 200,
+      "longCodeLines": 3,
+      "reason": "3 行超过 120 字符的代码行，均为注释（3 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/mrp.mjs": {
+      "lines": 643,
+      "longCodeLines": 0,
+      "reason": "643 行，超过 500 行",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）"
+    },
+    "prototype/src/domain/opening-obligations.mjs": {
+      "lines": 591,
+      "longCodeLines": 0,
+      "reason": "591 行，超过 500 行",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）"
+    },
+    "prototype/src/domain/order-changes.mjs": {
+      "lines": 242,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/other-stock.mjs": {
+      "lines": 281,
+      "longCodeLines": 3,
+      "reason": "3 行超过 120 字符的代码行，均为注释（3 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/outsourcing.mjs": {
+      "lines": 119,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/packages.mjs": {
+      "lines": 515,
+      "longCodeLines": 2,
+      "reason": "515 行，超过 500 行；2 行超过 120 字符的代码行，均为注释（2 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/page-business-rules.mjs": {
+      "lines": 217,
+      "longCodeLines": 2,
+      "reason": "2 行超过 120 字符的代码行，均为注释（1 行整行注释、1 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/partner-identity.mjs": {
+      "lines": 770,
+      "longCodeLines": 5,
+      "reason": "770 行，超过 500 行；5 行超过 120 字符的代码行，均为注释（5 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/partner-trade-scope.mjs": {
+      "lines": 504,
+      "longCodeLines": 0,
+      "reason": "504 行，超过 500 行",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）"
+    },
+    "prototype/src/domain/plan-preparation.mjs": {
+      "lines": 88,
+      "longCodeLines": 2,
+      "reason": "2 行超过 120 字符的代码行，均为注释（2 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/post-authorization.mjs": {
+      "lines": 753,
+      "longCodeLines": 6,
+      "reason": "753 行，超过 500 行；6 行超过 120 字符的代码行，均为注释（6 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/price-terms.mjs": {
+      "lines": 356,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/process-loss.mjs": {
+      "lines": 60,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/production-route-templates.mjs": {
+      "lines": 43,
+      "longCodeLines": 2,
+      "reason": "2 行超过 120 字符的代码行，均为注释（2 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/production-route.mjs": {
+      "lines": 579,
+      "longCodeLines": 2,
+      "reason": "579 行，超过 500 行；2 行超过 120 字符的代码行，均为注释（2 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/production.mjs": {
+      "lines": 1578,
+      "longCodeLines": 16,
+      "reason": "1578 行，超过 500 行；16 行超过 120 字符的代码行，均为注释（13 行整行注释、3 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/purchase-compliance.mjs": {
+      "lines": 497,
+      "longCodeLines": 5,
+      "reason": "5 行超过 120 字符的代码行，均为注释（5 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/purchasing.mjs": {
+      "lines": 1498,
+      "longCodeLines": 6,
+      "reason": "1498 行，超过 500 行；6 行超过 120 字符的代码行，均为注释（5 行整行注释、1 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/quality-containment.mjs": {
+      "lines": 231,
+      "longCodeLines": 4,
+      "reason": "4 行超过 120 字符的代码行，均为注释（3 行整行注释、1 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/quality.mjs": {
+      "lines": 398,
+      "longCodeLines": 3,
+      "reason": "3 行超过 120 字符的代码行，均为注释（3 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/recall-valuation.mjs": {
+      "lines": 104,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/recall.mjs": {
+      "lines": 590,
+      "longCodeLines": 3,
+      "reason": "590 行，超过 500 行；3 行超过 120 字符的代码行，均为注释（3 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/receipt-measurement.mjs": {
+      "lines": 243,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/receipt-qualification.mjs": {
+      "lines": 131,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/recovery-policy.mjs": {
+      "lines": 118,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/recovery.mjs": {
+      "lines": 469,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/research.mjs": {
+      "lines": 891,
+      "longCodeLines": 1,
+      "reason": "891 行，超过 500 行；1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/residues.mjs": {
+      "lines": 198,
+      "longCodeLines": 2,
+      "reason": "2 行超过 120 字符的代码行，均为注释（2 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/resource-adaptation.mjs": {
+      "lines": 551,
+      "longCodeLines": 0,
+      "reason": "551 行，超过 500 行",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）"
+    },
+    "prototype/src/domain/sales.mjs": {
+      "lines": 1536,
+      "longCodeLines": 16,
+      "reason": "1536 行，超过 500 行；16 行超过 120 字符的代码行，均为注释（14 行整行注释、2 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/seed.mjs": {
+      "lines": 263,
+      "longCodeLines": 2,
+      "reason": "2 行超过 120 字符的代码行，均为注释（2 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/shipment-gate.mjs": {
+      "lines": 75,
+      "longCodeLines": 3,
+      "reason": "3 行超过 120 字符的代码行，均为注释（3 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/stock-release-controls.mjs": {
+      "lines": 215,
+      "longCodeLines": 5,
+      "reason": "5 行超过 120 字符的代码行，均为注释（4 行整行注释、1 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/tank.mjs": {
+      "lines": 545,
+      "longCodeLines": 1,
+      "reason": "545 行，超过 500 行；1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/third-party-storage.mjs": {
+      "lines": 461,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/transfers.mjs": {
+      "lines": 426,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/treasury.mjs": {
+      "lines": 1354,
+      "longCodeLines": 5,
+      "reason": "1354 行，超过 500 行；5 行超过 120 字符的代码行，均为注释（4 行整行注释、1 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/trial-batch.mjs": {
+      "lines": 97,
+      "longCodeLines": 2,
+      "reason": "2 行超过 120 字符的代码行，均为注释（2 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/unload-isolation.mjs": {
+      "lines": 60,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/variance.mjs": {
+      "lines": 602,
+      "longCodeLines": 4,
+      "reason": "602 行，超过 500 行；4 行超过 120 字符的代码行，均为注释（4 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/voucher-posting.mjs": {
+      "lines": 190,
+      "longCodeLines": 5,
+      "reason": "5 行超过 120 字符的代码行，均为注释（5 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/warnings.mjs": {
+      "lines": 450,
+      "longCodeLines": 2,
+      "reason": "2 行超过 120 字符的代码行，均为注释（2 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/weighing-control.mjs": {
+      "lines": 281,
+      "longCodeLines": 2,
+      "reason": "2 行超过 120 字符的代码行，均为注释（2 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/withdrawal.mjs": {
+      "lines": 37,
+      "longCodeLines": 2,
+      "reason": "2 行超过 120 字符的代码行，均为注释（2 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/domain/work-order-lifecycle.mjs": {
+      "lines": 144,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/erp-store.mjs": {
+      "lines": 4000,
+      "longCodeLines": 59,
+      "reason": "4000 行，超过 500 行；59 行超过 120 字符的代码行，均为注释（31 行整行注释、28 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R4a-L1/L2：execute() 属 WP-04 R4b（须单独授权）；21 个 U3 冻结声明须 U3 工具所有人先提供“换文件”授权机制；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/flow-progress.mjs": {
+      "lines": 281,
+      "longCodeLines": 3,
+      "reason": "3 行超过 120 字符的代码行，均为注释（3 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/header-options.mjs": {
+      "lines": 66,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/main.jsx": {
+      "lines": 1627,
+      "longCodeLines": 6,
+      "reason": "1627 行，超过 500 行；6 行超过 120 字符的代码行，均为注释（4 行整行注释、2 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R2-L1：UI() 的状态、Hook 与处理函数（R2-4 规定留在原组件），下沉为模块函数或自定义 Hook 属另一批次；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/progress-handlers.mjs": {
+      "lines": 76,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/shell/page-helpers.jsx": {
+      "lines": 95,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/state/load-migrations.mjs": {
+      "lines": 210,
+      "longCodeLines": 2,
+      "reason": "2 行超过 120 字符的代码行，均为注释（2 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/state/registry.mjs": {
+      "lines": 1104,
+      "longCodeLines": 1,
+      "reason": "1104 行，超过 500 行；1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/ui/draft-patches.mjs": {
+      "lines": 25,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/views/ApprovalView.jsx": {
+      "lines": 159,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/views/DetailSections.jsx": {
+      "lines": 273,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/views/DetailView.jsx": {
+      "lines": 615,
+      "longCodeLines": 0,
+      "reason": "615 行，超过 500 行",
+      "takeover": "WP04-R2-L2：renderDetailPage 是单个 574 行函数，不改函数体不能再拆"
+    },
+    "prototype/src/views/EditView.jsx": {
+      "lines": 457,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/views/QueryPanels.jsx": {
+      "lines": 315,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/views/QueryView.jsx": {
+      "lines": 319,
+      "longCodeLines": 2,
+      "reason": "2 行超过 120 字符的代码行，均为注释（1 行整行注释、1 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/views/edit/FieldControl.jsx": {
+      "lines": 950,
+      "longCodeLines": 4,
+      "reason": "950 行，超过 500 行；4 行超过 120 字符的代码行，均为注释（3 行整行注释、1 行行尾注释），Prettier 不折注释",
+      "takeover": "WP04-R2-L2：renderControl 是单个 882 行函数，不改函数体不能再拆；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/views/edit/FormField.jsx": {
+      "lines": 233,
+      "longCodeLines": 3,
+      "reason": "3 行超过 120 字符的代码行，均为注释（3 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/views/edit/LineInput.jsx": {
+      "lines": 424,
+      "longCodeLines": 3,
+      "reason": "3 行超过 120 字符的代码行，均为注释（3 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/views/panels/DocumentPanels.jsx": {
+      "lines": 249,
+      "longCodeLines": 1,
+      "reason": "1 行超过 120 字符的代码行，均为注释（1 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    },
+    "prototype/src/workbench.mjs": {
+      "lines": 1369,
+      "longCodeLines": 6,
+      "reason": "1369 行，超过 500 行；6 行超过 120 字符的代码行，均为注释（6 行整行注释），Prettier 不折注释",
+      "takeover": "WP04-R5-L1：按职责拆分文件（另立代码形状收敛批次；新代码按 CLAUDE.md 一律新建文件）；WP04-R5-L2：注释折行，可随任一修改该文件的批次完成（G6“改到哪行展开哪行”），完成后下调本项"
+    }
+  },
+  "totals": {
+    "files": 147,
+    "overLines": 64,
+    "withLongCodeLines": 122,
+    "longCodeLines": 418
+  }
+}

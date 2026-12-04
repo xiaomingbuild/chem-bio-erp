@@ -1,0 +1,366 @@
+import {withReceiptEvidence} from './helpers/receipt-fixture.mjs';
+import {withRegisteredScale} from './helpers/shipment-weighing-fixture.mjs';
+import {withInspectionPlanAndSample} from './helpers/inspection-fixture.mjs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {seed,users,command,remaining,save,create} from '../src/erp-store.mjs';
+import {workbenchQueues} from '../src/workbench.mjs';
+
+const modules=JSON.parse(fs.readFileSync(new URL('../src/modules.json',import.meta.url)));
+const [maker,reviewer,executor]=users;
+const act=(state,id,type,user,values={})=>command(state,modules,id,type,user,values);
+const qcEvidence=(id,extra={})=>({样品编号:`SAMPLE-${id}`,检验结果来源:'LIMS结果引用（原型记录）',LIMS检验单号:`LIMS-${id}`,取样人:maker.name,取样时间:'2026-09-25T10:00',检验人:'李涛',检验完成时间:'2026-09-25T14:00',报告附件:`${id}-report.pdf`,报告版本:1,原始证据:`${id}-raw-record`,...extra});
+const supplierConfirmed=(state,id)=>{
+  const order=state.docs[id];
+  if(order?.code!=='PO'||order.orderDispatch)return state;
+  state=act(state,id,'sendPO',executor);
+  return act(state,id,'confirmPO',executor,{confirmedDate:order.fields['承诺交期'],quantities:Object.fromEntries(order.lines.map(line=>[line.id,Number(line.qty)]))});
+};
+const approved=(state,id)=>supplierConfirmed(act(act(withReceiptEvidence(state,modules,id),id,'submit',maker),id,'approve',reviewer),id);
+
+for(const [source,target] of [['PR','PO'],['PO','RCV'],['SO','SHIP']]){
+  test(`${source} cancelled downstream draft restores source action and balance`,()=>{
+    const id=`${source}-202609-0001`;
+    let state=approved(seed(modules),id);
+    const line=state.docs[id].lines[0];
+    const firstQty=line.qty;
+    state=act(state,id,'execute',executor,{quantities:{[line.id]:firstQty},requestId:`${source}-first`});
+    const first=Object.values(state.docs).find(d=>d.source===id&&d.code===target);
+    assert.ok(first);
+    assert.equal(state.docs[id].status,'已完成');
+    assert.equal(remaining(state,state.docs[id])[0].remaining,0);
+    state=act(state,first.id,'cancel',maker,{reason:'来源办理取消，重新制单'});
+    assert.equal(state.docs[id].status,'已批准');
+    assert.equal(remaining(state,state.docs[id])[0].remaining,firstQty);
+    state=act(state,id,'execute',executor,{quantities:{[line.id]:firstQty},requestId:`${source}-replacement`});
+    const active=Object.values(state.docs).filter(d=>d.source===id&&d.code===target&&d.status!=='已取消');
+    assert.equal(active.length,1);
+    assert.notEqual(active[0].id,first.id);
+    assert.equal(remaining(state,state.docs[id])[0].remaining,0);
+  });
+}
+
+test('one transfer request is safe to retry while a new request can use remaining balance',()=>{
+  const id='PO-202609-0001';
+  let state=approved(seed(modules),id);
+  const line=state.docs[id].lines[0];
+  const firstQty=line.qty*0.42,secondQty=line.qty*0.18;
+  const first={quantities:{[line.id]:firstQty},requestId:'PO-PART-1'};
+  state=act(state,id,'execute',executor,first);
+  const before=Object.values(state.docs).filter(d=>d.source===id&&d.code==='RCV');
+  assert.equal(before.length,1);
+  const revision=state.revision;
+  const replay=act(state,id,'execute',executor,first);
+  assert.equal(replay.revision,revision);
+  assert.equal(Object.values(replay.docs).filter(d=>d.source===id&&d.code==='RCV').length,1);
+  assert.throws(()=>act(state,id,'execute',executor,{quantities:{[line.id]:secondQty},requestId:first.requestId}),/数量已变化/);
+  state=act(state,id,'execute',executor,{quantities:{[line.id]:secondQty},requestId:'PO-PART-2'});
+  assert.equal(Object.values(state.docs).filter(d=>d.source===id&&d.code==='RCV').length,2);
+  assert.ok(Math.abs(remaining(state,state.docs[id])[0].remaining-line.qty*0.4)<1e-6);
+});
+
+test('T01 two receipts keep their own transfer cap, release the true order balance and post only once',()=>{
+ const order='PO-202609-0001';let s=approved(seed(modules),order),line=s.docs[order].lines[0],sourceLine=line.id;
+ const firstRequest={requestId:'T01-RECEIPT-1',quantities:{[sourceLine]:40}};
+ s=act(s,order,'execute',executor,firstRequest);
+ const first=Object.values(s.docs).find(d=>d.source===order&&d.code==='RCV');
+ assert.equal(first.transferAllocation.lines[0].qty,40);
+ assert.equal(remaining(s,s.docs[order])[0].remaining,60);
+ const unchanged=s.revision;
+ assert.equal(act(s,order,'execute',executor,firstRequest).revision,unchanged);
+ assert.throws(()=>act(s,order,'execute',executor,{...firstRequest,quantities:{[sourceLine]:41}}),/数量已变化/);
+ assert.throws(()=>act(s,order,'execute',executor,{requestId:'T01-OVER-ORDER',quantities:{[sourceLine]:61}}),/超过未转余额/);
+ const overFirst=save(s,modules,first.id,{fields:{毛重:66},lines:[{...first.lines[0],qty:41}]},maker);
+ assert.throws(()=>act(overFirst,first.id,'submit',maker),/超过原转单批准数量/);
+ s=withReceiptEvidence(s,modules,first.id);
+ for(const [action,user] of [['submit',maker],['approve',reviewer],['execute',executor]])s=act(s,first.id,action,user);
+ assert.equal(s.docs[first.id].status,'已完成');
+ assert.equal(remaining(s,s.docs[order])[0].remaining,60);
+ s=act(s,order,'execute',executor,{requestId:'T01-RECEIPT-2',quantities:{[sourceLine]:60}});
+ const second=Object.values(s.docs).find(d=>d.source===order&&d.code==='RCV'&&d.id!==first.id);
+ assert.equal(second.transferAllocation.lines[0].qty,60);
+ const overSecond=save(s,modules,second.id,{fields:{毛重:86},lines:[{...second.lines[0],qty:61}]},maker);
+ assert.throws(()=>act(overSecond,second.id,'submit',maker),/累计收货超过订单基本数量/);
+ s=withReceiptEvidence(s,modules,second.id);
+ for(const [action,user] of [['submit',maker],['approve',reviewer],['execute',executor]])s=act(s,second.id,action,user);
+ const receipts=[first.id,second.id],batches=s.batches.filter(b=>receipts.includes(b.originReceipt));
+ assert.deepEqual(batches.map(b=>b.qty),[40,60]);
+ assert.equal(new Set(batches.map(b=>b.id)).size,2);
+ assert.deepEqual(s.estimates.filter(e=>receipts.includes(e.source)).map(e=>e.amount),[80000,120000]);
+ assert.equal(s.docs[order].status,'已完成');
+ assert.equal(remaining(s,s.docs[order])[0].remaining,0);
+ assert.equal(s.docs[second.id].sourceLines[0].line,sourceLine);
+ const count={revision:s.revision,receipt:Object.values(s.docs).filter(d=>receipts.includes(d.id)).length,estimate:s.estimates.length,moves:s.moves.length};
+ assert.equal(act(s,order,'execute',executor,{requestId:'T01-RECEIPT-2',quantities:{[sourceLine]:60}}).revision,count.revision);
+ assert.equal(act(s,second.id,'execute',executor).revision,count.revision);
+ assert.deepEqual({revision:s.revision,receipt:Object.values(s.docs).filter(d=>receipts.includes(d.id)).length,estimate:s.estimates.length,moves:s.moves.length},count);
+});
+
+test('T01 pending transfer keeps its reserved quantity despite draft edits, then releases unused quantity after receipt',()=>{
+ const order='PO-202609-0001';let s=approved(seed(modules),order),line=s.docs[order].lines[0];
+ s=act(s,order,'execute',executor,{requestId:'T01-HOLD-A',quantities:{[line.id]:40}});
+ const first=Object.values(s.docs).find(d=>d.source===order&&d.code==='RCV');
+ s=save(s,modules,first.id,{fields:{毛重:45},lines:[{...first.lines[0],qty:20}]},maker);
+ assert.equal(remaining(s,s.docs[order])[0].remaining,60);
+ assert.throws(()=>act(s,order,'execute',executor,{requestId:'T01-HOLD-OVER',quantities:{[line.id]:80}}),/超过未转余额/);
+ s=act(s,order,'execute',executor,{requestId:'T01-HOLD-B',quantities:{[line.id]:60}});
+ const second=Object.values(s.docs).find(d=>d.source===order&&d.code==='RCV'&&d.id!==first.id);
+ s=save(s,modules,first.id,{fields:{毛重:65},lines:[{...s.docs[first.id].lines[0],qty:40}]},maker);
+ assert.equal(remaining(s,s.docs[order])[0].remaining,0);
+ for(const id of [first.id,second.id])s=withReceiptEvidence(s,modules,id);
+ for(const id of [first.id,second.id])for(const [action,user] of [['submit',maker],['approve',reviewer],['execute',executor]])s=act(s,id,action,user);
+ assert.equal(remaining(s,s.docs[order])[0].remaining,0);
+});
+
+test('T01 editable source lines cannot become their own allocation; legacy request log can recover original cap',()=>{
+ const order='PO-202609-0001';let s=approved(seed(modules),order),line=s.docs[order].lines[0];
+ s=act(s,order,'execute',executor,{requestId:'T01-LEGACY',quantities:{[line.id]:40}});
+ const first=Object.values(s.docs).find(d=>d.source===order&&d.code==='RCV');
+ delete s.docs[first.id].transferAllocation;
+ s=save(s,modules,first.id,{fields:{毛重:125},lines:[{...first.lines[0],qty:100}]},maker);
+ assert.equal(remaining(s,s.docs[order])[0].remaining,60);
+ assert.throws(()=>act(s,first.id,'submit',maker),/超过原转单批准数量/);
+ delete s.docs[order].transferRequests;
+ assert.equal(remaining(s,s.docs[order])[0].remaining,100);
+ assert.throws(()=>act(s,first.id,'submit',maker),/缺少可信原转单数量/);
+});
+
+test('T01 manually linked receipt cannot occupy balance or execute without a transfer allocation',()=>{
+ const order='PO-202609-0001';let s=approved(seed(modules),order),line=s.docs[order].lines[0];
+ s=act(s,order,'execute',executor,{requestId:'T01-VALID',quantities:{[line.id]:40}});
+ const derived=Object.values(s.docs).find(d=>d.source===order&&d.code==='RCV');
+ const made=create(s,modules,'RCV',maker);s=made.s;
+ s=save(s,modules,made.id,{fields:{...derived.fields,毛重:125,皮重:25},lines:[{...derived.lines[0],qty:100,batch:'T01-MANUAL-EXTRA'}]},maker);
+ assert.equal(remaining(s,s.docs[order])[0].remaining,60);
+ assert.throws(()=>act(s,made.id,'submit',maker),/缺少可信原转单数量/);
+ assert.equal(s.batches.some(b=>b.id==='T01-MANUAL-EXTRA'),false);
+});
+
+test('T01 completed legacy receipt without a request log still occupies the actual posted quantity',()=>{
+ const order='PO-202609-0001';let s=approved(seed(modules),order),line=s.docs[order].lines[0];
+ s=act(s,order,'execute',executor,{requestId:'T01-POSTED-OLD',quantities:{[line.id]:40}});
+ const receipt=Object.values(s.docs).find(d=>d.source===order&&d.code==='RCV');
+ s=withReceiptEvidence(s,modules,receipt.id);
+ for(const [action,user] of [['submit',maker],['approve',reviewer],['execute',executor]])s=act(s,receipt.id,action,user);
+ delete s.docs[receipt.id].transferAllocation;delete s.docs[order].transferRequests;
+ assert.equal(remaining(s,s.docs[order])[0].remaining,60);
+ assert.throws(()=>act(s,order,'execute',executor,{requestId:'T01-POSTED-OVER',quantities:{[line.id]:61}}),/超过未转余额/);
+});
+
+test('T01 cancelled request ID is a tombstone and asks for a new request',()=>{
+ const order='PO-202609-0001';let s=approved(seed(modules),order),line=s.docs[order].lines[0];
+ const request={requestId:'T01-CANCELLED',quantities:{[line.id]:40}};
+ s=act(s,order,'execute',executor,request);
+ const receipt=Object.values(s.docs).find(d=>d.source===order&&d.code==='RCV');
+ s=act(s,receipt.id,'cancel',maker,{reason:'撤销当前转单'});
+ assert.equal(remaining(s,s.docs[order])[0].remaining,100);
+ assert.throws(()=>act(s,order,'execute',executor,request),/原办理请求已取消/);
+ s=act(s,order,'execute',executor,{...request,requestId:'T01-CANCELLED-NEW'});
+ assert.equal(Object.values(s.docs).filter(d=>d.source===order&&d.code==='RCV'&&d.status!=='已取消').length,1);
+});
+
+test('T01 derived receipt and shipment cannot be reassigned to another source order while editable',()=>{
+ for(const [source,target,field] of [['PO','RCV','采购订单'],['SO','SHIP','销售订单']]){
+  const order=`${source}-202609-0001`;let s=approved(seed(modules),order),line=s.docs[order].lines[0];
+  s=act(s,order,'execute',executor,{requestId:`T01-LOCK-${source}`,quantities:{[line.id]:40}});
+  const child=Object.values(s.docs).find(d=>d.source===order&&d.code===target);
+  const before=JSON.stringify(s);
+  assert.throws(()=>save(s,modules,child.id,{fields:{[field]:`${source}-OTHER`}},maker),/不可改写来源订单/);
+  assert.equal(JSON.stringify(s),before);
+  delete s.docs[child.id].transferAllocation;
+  assert.throws(()=>save(s,modules,child.id,{fields:{[field]:`${source}-OTHER`}},maker),/不可改写来源订单/);
+  assert.equal(remaining(s,s.docs[order])[0].remaining,s.docs[order].lines[0].qty-40);
+ }
+});
+
+test('Receipt transfer leaves physical evidence blank; invalid measurements cannot post, correction posts once',()=>{
+ const order='PO-202609-0001';let s=approved(seed(modules),order);
+ s=act(s,order,'execute',executor,{requestId:'RCV-EVIDENCE',quantities:{L1:6.375}});
+ const id=s.docs[order].transferRequests['RCV-EVIDENCE'].child;
+ for(const key of ['车次','供方批号','磅单号','地磅编号','毛重时间','毛重','皮重时间','皮重'])assert.equal(s.docs[id].fields[key],'');
+ assert.equal(s.docs[id].lines[0].qty,6.375);
+ assert.throws(()=>act(s,id,'submit',maker),/请填写车次/);
+ s=withRegisteredScale(s,'TEST-SCALE-1',{date:'2026-09-25'});
+ s=save(s,modules,id,{fields:{车次:'TEST-TRIP-1',供方批号:'TEST-SUP-6.375',磅单号:'TEST-WB-1',地磅编号:'TEST-SCALE-1',毛重时间:'2026-09-25T08:00',毛重:31.375}},maker);
+ s=act(s,id,'submit',maker);
+ const forgedApproval=structuredClone(s);forgedApproval.docs[id].fields.磅单号='FORGED-WB';
+ assert.throws(()=>act(forgedApproval,id,'approve',reviewer),/偏离送审版本/);
+ s=act(s,id,'approve',reviewer);
+ const before=structuredClone(s);
+ assert.throws(()=>act(s,id,'execute',executor),/皮重时间/);
+ assert.throws(()=>save(s,modules,id,{fields:{磅单号:'FORGED-WB'}},executor),/偏离送审版本/);
+ const directTamper=structuredClone(s);directTamper.docs[id].fields.地磅编号='FORGED-SCALE';
+ assert.throws(()=>act(directTamper,id,'execute',executor),/偏离送审版本/);
+ for(const fields of [{皮重时间:'2026-09-25T07:59',皮重:25},{皮重时间:'2026-09-25T09:00',皮重:-1},{皮重时间:'2026-09-25T09:00',皮重:'NaN'}]){
+  const bad=save(s,modules,id,{fields},executor);
+  assert.throws(()=>act(bad,id,'execute',executor),/不得早于|有效的|不一致/);
+ }
+ // WP-FIX F7a PUR-06 因规则变更更新预期：毛重减皮重（5.875）与实收（6.375）不一致不再拒收，四量分别保存并进入计量复核（原预期拒收）。
+ const differing=act(save(s,modules,id,{fields:{皮重时间:'2026-09-25T09:00',皮重:25.5}},executor),id,'execute',executor);
+ assert.equal(differing.docs[id].measurementReview.status,'待计量复核');assert.deepEqual(differing.docs[id].measurementReview.differences.map(row=>[row.quantity,row.value,row.received]),[['净重',5.875,6.375]]);
+ assert.deepEqual(s,before);
+ s=save(s,modules,id,{fields:{皮重时间:'2026-09-25T09:00',皮重:25.25},lines:[{...s.docs[id].lines[0],qty:6.125}]},executor);
+ s=act(s,id,'execute',executor);
+ assert.equal(s.batches.find(b=>b.originReceipt===id).qty,6.125);
+ assert.equal(s.batches.find(b=>b.originReceipt===id).quality,'待检');
+ assert.equal(s.estimates.find(e=>e.source===id).amount,12250);
+ assert.equal(remaining(s,s.docs[order])[0].remaining,93.875);
+ assert.deepEqual(act(s,id,'execute',executor),s);
+ const qc=Object.values(s.docs).find(d=>d.source===id&&d.code==='QC');
+ assert.equal(qc.fields['样品编号'],'');assert.equal(qc.fields['原始证据'],'');assert.equal(qc.lines[0].result,null);
+ assert.throws(()=>act(s,qc.id,'submit',maker),/独立确认取样方案/);
+ s=withInspectionPlanAndSample(s,modules,qc.id,{prefix:'RCV-EVIDENCE'});
+ assert.throws(()=>act(s,qc.id,'submit',maker),/样品编号/);
+ let inspected=save(s,modules,qc.id,{fields:{样品编号:`SAMPLE-${qc.id}`,取样人:maker.name,取样时间:'2026-09-25T10:00'}},maker);
+ assert.throws(()=>act(inspected,qc.id,'submit',maker),/LIMS检验单号/);
+ inspected=save(inspected,modules,qc.id,{fields:qcEvidence(qc.id)},maker);
+ assert.throws(()=>act(inspected,qc.id,'submit',maker),/检验结果/);
+ for(const reportVersion of [0,1.5]){
+  const invalidVersion=save(inspected,modules,qc.id,{fields:{报告版本:reportVersion},lines:qc.lines.map(l=>({...l,result:97.625}))},maker);
+  assert.throws(()=>act(invalidVersion,qc.id,'submit',maker),/报告版本须为正整数/);
+ }
+ const reversedTime=save(inspected,modules,qc.id,{fields:{检验完成时间:'2026-09-25T09:59'},lines:qc.lines.map(l=>({...l,result:97.625}))},maker);
+ assert.throws(()=>act(reversedTime,qc.id,'submit',maker),/不能早于取样时间/);
+ const duplicateLims=save(inspected,modules,qc.id,{fields:{LIMS检验单号:'LIMS-20260925-001'},lines:qc.lines.map(l=>({...l,result:97.625}))},maker);
+ assert.throws(()=>act(duplicateLims,qc.id,'submit',maker),/已被其他有效检验单引用/);
+ let failed=save(inspected,modules,qc.id,{lines:qc.lines.map(l=>({...l,result:93}))},maker);
+ failed=act(act(act(failed,qc.id,'submit',maker),qc.id,'approve',reviewer),qc.id,'execute',executor);
+ assert.equal(failed.docs[qc.id].quality,'不合格');
+ assert.ok(Object.values(failed.docs).some(d=>d.source===qc.id&&d.code==='MRB'));
+ assert.ok(!Object.values(failed.docs).some(d=>d.source===qc.id&&d.code==='REL'));
+ let passed=save(inspected,modules,qc.id,{lines:qc.lines.map(l=>({...l,result:97.625}))},maker);
+ passed=act(passed,qc.id,'submit',maker);
+ const forgedResult=structuredClone(passed);forgedResult.docs[qc.id].lines[0].result=99.875;
+ assert.throws(()=>act(forgedResult,qc.id,'approve',reviewer),/偏离送审版本/);
+ passed=act(passed,qc.id,'approve',reviewer);
+ assert.throws(()=>save(passed,modules,qc.id,{fields:{报告附件:'forged-report.pdf'}},executor),/偏离送审版本/);
+ passed=act(passed,qc.id,'execute',executor);
+ assert.equal(passed.docs[qc.id].quality,'合格待放行');
+ assert.equal(passed.batches.find(b=>b.originReceipt===id).quality,'合格待放行');
+ assert.equal(passed.docs[qc.id].inspectionResult.externalId,`LIMS-${qc.id}`);
+ assert.equal(passed.docs[qc.id].inspectionResult.reportVersion,1);
+ assert.equal(passed.batches.find(b=>b.originReceipt===id).reportVersion,1);
+ assert.equal(passed.batches.find(b=>b.originReceipt===id).inspection,qc.id);
+ assert.equal(passed.batches.find(b=>b.originReceipt===id).inspectionExternalId,`LIMS-${qc.id}`);
+ assert.equal(passed.docs[qc.id].inspectionResult.review.approvals[0].user,reviewer.id);
+ const release=Object.values(passed.docs).find(d=>d.source===qc.id&&d.code==='REL'&&d.status==='草稿');
+ assert.ok(release);assert.equal(release.lines[0].pass,false);assert.equal(release.lines[0].evidence,'');assert.equal(release.fields['批记录'],'');
+ assert.throws(()=>act(passed,release.id,'submit',maker),/放行检查/);
+ let reviewed=save(passed,modules,release.id,{lines:release.lines.map(l=>({...l,pass:true,evidence:'TEST-检查记录'}))},maker);
+ assert.throws(()=>act(reviewed,release.id,'submit',maker),/复核记录/);
+ reviewed=save(reviewed,modules,release.id,{fields:{批记录:'TEST-本批检验及来源复核',偏差结案:'TEST-本批无未结偏差',限定客户:'华北食品配料有限公司'}},maker);
+ const submittedRelease=act(reviewed,release.id,'submit',maker);
+ const changedScope=structuredClone(submittedRelease);changedScope.docs[release.id].fields['限定客户']='华东生物科技有限公司';
+ assert.throws(()=>act(changedScope,release.id,'approve',reviewer),/放行范围.*偏离送审版本/);
+ const changedEvidence=structuredClone(submittedRelease);changedEvidence.docs[release.id].lines[0].evidence='未经送审的替换依据';
+ assert.throws(()=>act(changedEvidence,release.id,'approve',reviewer),/前置证据.*偏离送审版本/);
+ reviewed=act(submittedRelease,release.id,'approve',reviewer);
+ assert.throws(()=>save(reviewed,modules,release.id,{fields:{偏差结案:'批准后改写'}},executor),/偏离送审版本/);
+  const changed=structuredClone(reviewed);changed.docs[release.id].lines[0].pass=false;
+ assert.throws(()=>act(changed,release.id,'execute',executor),/偏离送审版本|放行检查/);
+  const released=act(reviewed,release.id,'execute',executor);
+ const releasedBatch=released.batches.find(b=>b.originReceipt===id);
+ assert.equal(releasedBatch.quality,'已放行');
+ assert.equal(releasedBatch.customer,'华北食品配料有限公司');
+ assert.equal(releasedBatch.purpose,reviewed.docs[release.id].fields['用途']);
+ const scope=released.docs[release.id].releaseScope;
+ assert.deepEqual({batch:scope.batch,qty:scope.qty,purpose:scope.purpose,customer:scope.customer,inspection:scope.inspection,mode:scope.mode,releasedBy:scope.releasedBy,releasedOn:scope.releasedOn},{batch:releasedBatch.id,qty:6.125,purpose:reviewed.docs[release.id].fields['用途'],customer:'华北食品配料有限公司',inspection:qc.id,mode:'人工',releasedBy:executor.id,releasedOn:'2026-09-25'});
+ assert.equal(scope.policy.version,1);assert.match(scope.policy.id,/^CFG-/);
+ assert.deepEqual(scope.approvals.map(({user,role,index})=>({user,role,index})),[{user:reviewer.id,role:reviewer.role,index:0}]);
+});
+
+test('Pre-unload receipt requires linked inspection and independent permit before partial posting',()=>{
+ const order='PO-202609-0001';
+ let s=seed(modules);
+ s=save(s,modules,order,{fields:{收货模式:'先检后卸'}},maker);
+ s=approved(s,order);
+ const sourceLine=s.docs[order].lines[0].id;
+ s=act(s,order,'execute',executor,{requestId:'PRE-UNLOAD-1',quantities:{[sourceLine]:6.375}});
+ const receipt=s.docs[s.docs[order].transferRequests['PRE-UNLOAD-1'].child];
+ assert.equal(receipt.fields['收货模式'],'先检后卸');
+ const wrongMode=save(s,modules,receipt.id,{fields:{收货模式:'先卸后检'}},maker);
+ assert.throws(()=>act(wrongMode,receipt.id,'submit',maker),/收货模式必须承接/);
+ s=withReceiptEvidence(s,modules,receipt.id);
+ s=save(s,modules,receipt.id,{fields:{卸货检验:'合格'}},maker);
+ s=act(act(s,receipt.id,'submit',maker),receipt.id,'approve',reviewer);
+ const arrival=s.arrivals.find(row=>row.receipt===receipt.id),qc=s.docs[arrival.inspection];
+ assert.equal(arrival.plannedQty,6.375);
+ assert.equal(s.batches.some(batch=>batch.originReceipt===receipt.id),false);
+ const before=structuredClone(s);
+ assert.throws(()=>act(s,receipt.id,'execute',executor),/当前有效的独立卸货许可/);
+ assert.deepEqual(s,before);
+ assert.equal(s.batches.some(batch=>batch.originReceipt===receipt.id),false);
+ assert.equal(s.estimates.some(estimate=>estimate.source===receipt.id),false);
+ assert.equal(Object.values(s.docs).some(doc=>doc.source===receipt.id&&doc.code==='SET'),false);
+ s=withInspectionPlanAndSample(s,modules,qc.id,{prefix:'PRE-UNLOAD'});
+ s=save(s,modules,qc.id,{fields:qcEvidence(qc.id),lines:s.docs[qc.id].lines.map(line=>({...line,result:97.625}))},maker);
+ s=act(act(s,qc.id,'submit',maker),qc.id,'approve',reviewer);
+ s=act(s,qc.id,'execute',executor);
+ assert.equal(s.docs[qc.id].status,'待卸货许可');
+ assert.equal(s.docs[qc.id].quality,'合格待许可');
+ assert.equal(s.arrivals.find(row=>row.id===arrival.id).status,'待许可');
+ assert.equal(s.arrivals.find(row=>row.id===arrival.id).result.reportVersion,1);
+ assert.equal(workbenchQueues(s,reviewer,'quality').find(queue=>queue.key==='unloadPermits').rows.find(row=>row.id===qc.id)?.action,'复核卸货许可');
+ assert.throws(()=>act(s,receipt.id,'execute',executor),/独立卸货许可/);
+ assert.throws(()=>act(s,qc.id,'permitUnload',executor,{requestId:'PERMIT-UNAUTHORIZED',qty:5,reason:'TEST-未经质量审核'}),/审核人|检验复核岗位/);
+ const decision={requestId:'PERMIT-ARRIVAL-1',qty:5,reason:'TEST-本批原始结果复核，允许卸货5kg'};
+ s=act(s,qc.id,'permitUnload',reviewer,decision);
+ assert.equal(s.docs[qc.id].quality,'合格允许卸货');
+ assert.deepEqual(act(s,qc.id,'permitUnload',reviewer,decision),s);
+ const forged=structuredClone(s);forged.arrivals.find(row=>row.id===arrival.id).permit.inspectionVersion=-1;
+ assert.throws(()=>act(forged,receipt.id,'execute',executor),/检验版本或审核岗位不一致/);
+ assert.equal(s.arrivals.find(row=>row.id===arrival.id).permit.qty,5);
+ assert.throws(()=>act(s,receipt.id,'execute',executor),/超过卸货许可范围/);
+ s=save(s,modules,receipt.id,{fields:{皮重:26.375},lines:[{...s.docs[receipt.id].lines[0],qty:5}]},executor);
+ s=act(s,receipt.id,'execute',executor);
+ assert.equal(s.docs[qc.id].quality,'合格待放行');
+ const stock=s.batches.find(batch=>batch.originReceipt===receipt.id);
+ assert.equal(stock.qty,5);assert.equal(stock.arrival,arrival.id);
+ assert.equal(stock.quality,'合格待放行');
+ assert.equal(stock.reportVersion,1);
+ assert.equal(stock.inspection,qc.id);assert.equal(stock.inspectionExternalId,`LIMS-${qc.id}`);
+ assert.equal(s.estimates.find(estimate=>estimate.source===receipt.id).amount,10000);
+ assert.equal(s.arrivals.find(row=>row.id===arrival.id).status,'部分实收，余货待处置');
+ assert.equal(s.arrivals.find(row=>row.id===arrival.id).permit.usedQty,5);
+ assert.equal(remaining(s,s.docs[order])[0].remaining,95);
+ assert.equal(Object.values(s.docs).filter(doc=>doc.source===receipt.id&&doc.code==='QC').length,1);
+ const rel=Object.values(s.docs).find(doc=>doc.source===qc.id&&doc.code==='REL');
+ assert.equal(rel.fields['批次'],stock.id);
+ assert.deepEqual(act(s,receipt.id,'execute',executor),s);
+ let released=save(s,modules,rel.id,{fields:{批记录:'TEST-本批来料结果与收货核对',偏差结案:'TEST-无未结偏差'},lines:rel.lines.map(line=>({...line,pass:true,evidence:'TEST-许可与实收复核记录'}))},maker);
+ released=act(act(released,rel.id,'submit',maker),rel.id,'approve',reviewer);
+ released=act(released,rel.id,'execute',executor);
+ assert.equal(released.batches.find(batch=>batch.id===stock.id).quality,'已放行');
+ const settlement=Object.values(released.docs).find(doc=>doc.source===receipt.id&&doc.code==='SET');
+ const pending=act(released,settlement.id,'submit',maker);
+ assert.equal(pending.docs[settlement.id].settlementQualityBasis[0].inspection,qc.id);
+ assert.equal(pending.docs[settlement.id].settlementQualityBasis[0].release,rel.id);
+});
+
+test('Failed pre-unload inspection is independently rejected without stock, estimate or reserved PO balance',()=>{
+ const order='PO-202609-0001';
+ let s=save(seed(modules),modules,order,{fields:{收货模式:'先检后卸'}},maker);
+ s=approved(s,order);
+ s=act(s,order,'execute',executor,{requestId:'PRE-REJECT-1',quantities:{L1:7.25}});
+ const receipt=s.docs[s.docs[order].transferRequests['PRE-REJECT-1'].child];
+ s=withReceiptEvidence(s,modules,receipt.id);
+ s=act(act(s,receipt.id,'submit',maker),receipt.id,'approve',reviewer);
+ const arrival=s.arrivals.find(row=>row.receipt===receipt.id),qc=s.docs[arrival.inspection];
+ s=withInspectionPlanAndSample(s,modules,qc.id,{prefix:'PRE-REJECT'});
+ s=save(s,modules,qc.id,{fields:qcEvidence(qc.id),lines:s.docs[qc.id].lines.map(line=>({...line,result:90}))},maker);
+ s=act(act(s,qc.id,'submit',maker),qc.id,'approve',reviewer);
+ s=act(s,qc.id,'execute',executor);
+ assert.equal(s.docs[qc.id].quality,'不合格');
+ assert.equal(Object.values(s.docs).some(doc=>doc.source===qc.id&&doc.code==='MRB'),false);
+ assert.throws(()=>act(s,qc.id,'permitUnload',reviewer,{requestId:'NO-PERMIT',qty:7.25,reason:'TEST-错误许可'}),/不合格或未完成检验/);
+ const decision={requestId:'REJECT-ARRIVAL-1',reason:'TEST-本批不合格，车辆拒收'};
+ s=act(s,qc.id,'rejectUnload',reviewer,decision);
+ assert.deepEqual(act(s,qc.id,'rejectUnload',reviewer,decision),s);
+ assert.equal(s.docs[receipt.id].status,'已取消');
+ assert.equal(s.arrivals.find(row=>row.id===arrival.id).status,'拒收');
+ assert.equal(remaining(s,s.docs[order])[0].remaining,100);
+ assert.equal(s.batches.some(batch=>batch.originReceipt===receipt.id),false);
+ assert.equal(s.estimates.some(estimate=>estimate.source===receipt.id),false);
+ assert.equal(Object.values(s.docs).some(doc=>doc.source===receipt.id&&doc.code==='SET'),false);
+});

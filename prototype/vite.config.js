@@ -1,0 +1,2 @@
+import {defineConfig} from 'vite';import path from 'node:path';import fs from 'node:fs';
+export default defineConfig({base:'./',define:{__HAS_REVIEW_FILES__:JSON.stringify(fs.existsSync('public/review/flows/F-PR.svg'))},resolve:{dedupe:['react','react-dom','antd','@ant-design/icons']},server:{fs:{allow:['..']}},build:{rollupOptions:{input:Object.fromEntries(['components','index'].filter(x=>fs.existsSync(x+'.html')).map(x=>[x,path.resolve(x+'.html')]))},chunkSizeWarningLimit:1600}});

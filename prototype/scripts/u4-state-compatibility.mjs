@@ -1,0 +1,31 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {execFileSync} from 'node:child_process';
+import {gunzipSync,gzipSync} from 'node:zlib';
+import assert from 'node:assert/strict';
+import {parseAst} from 'rollup/parseAst';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'),out=path.join(root,'prototype/review-evidence/unfinished/U4');
+const inventory=JSON.parse(fs.readFileSync(path.join(out,'state-inventory.json'))),start=JSON.parse(fs.readFileSync(path.join(out,'start.json')));
+const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'cb-u4-old-reader-'));
+execFileSync('tar',['-xf','-','-C',temporary],{input:execFileSync('git',['archive',start.baseline,'prototype/src'],{cwd:root,maxBuffer:32*1024*1024})});
+const load=file=>import(pathToFileURL(path.join(temporary,'prototype/src',file)));
+const store=await load('erp-store.mjs'),config=await load('domain/configuration.mjs'),research=await load('domain/research.mjs'),sourcing=await load('domain/sourcing.mjs'),recovery=await load('domain/recovery.mjs');
+const modules=JSON.parse(fs.readFileSync(path.join(temporary,'prototype/src/modules.json')));
+const main=fs.readFileSync(path.join(temporary,'prototype/src/main.jsx'),'utf8'),node=parseAst(main,{jsx:true}).body.find(n=>n.type==='FunctionDeclaration'&&n.id.name==='hydrate');
+const hydrate=Function('modules','headers','lineDefaults','initializeDomain','initializeResearch','hydrateSourcing','demoSeed',main.slice(node.start,node.end)+';return hydrate;')(modules,store.headers,store.lineDefaults,config.initializeDomain,research.initializeResearch,sourcing.hydrateSourcing,()=>{throw Error('Unexpected re-seed');});
+const traces=JSON.parse(gunzipSync(fs.readFileSync(path.join(root,'prototype/review-evidence/unfinished/U3/equivalence-final.traces.json.gz'))));
+const cases=[{name:'fresh_legacy_seed',state:store.createInitialState(modules)},...['purchase','production','finance'].map(chain=>({name:chain,state:traces.current.records.filter(row=>row.chain===chain&&row.state).at(-1).state}))];
+function candidate(state){const copy=structuredClone(state);for(const row of inventory.keys)if(!Object.hasOwn(copy,row.key)){if(row.requiredLegacy)throw Error('Missing core '+row.key);if(['accessDate','demoVersion'].includes(row.key))continue;copy[row.key]=structuredClone(row.default);}copy.stateRegistryVersion=1;return copy;}
+const actual=process.argv.includes('--actual'),migrate=actual?(await import('../src/state/migration.mjs')).migrateState:candidate;
+const records=[];
+for(const entry of cases){const before=structuredClone(entry.state),prospective=migrate(entry.state),raw=JSON.stringify(prospective);const originalHydrated=hydrate(structuredClone(before)),read=hydrate(JSON.parse(raw));
+ for(const key of Object.keys(originalHydrated))assert.deepEqual(read[key],originalHydrated[key],entry.name+': existing '+key);
+ assert.deepEqual(recovery.backupTotals(read),recovery.backupTotals(originalHydrated));
+ const pack=await recovery.makeBackup(read,store.users[4]);await recovery.verifyBackup(pack);
+ const created=store.create(read,modules,'PR',store.users[0]);assert.equal(Object.keys(created.s.docs).length,Object.keys(read.docs).length+1);for(const key of ['batches','moves','vouchers','payables','receivables','funds'])assert.deepEqual(created.s[key],read[key]);
+ assert.deepEqual(entry.state,before,'Input is immutable');records.push({name:entry.name,accepted:true,oldHydrate:true,oldBackupRoundTrip:true,oldCreateWorks:true,beforeTotals:recovery.backupTotals(originalHydrated),afterTotals:recovery.backupTotals(read),before:entry.state,prospective,read});
+}
+const report={passed:records.length===4&&records.every(r=>r.accepted),baseline:start.baseline,mode:actual?'actual_migrated_data_old_reader':'before_implementation_prospective_additive_shape',decision:'Old baseline reads additive declared fields plus stateRegistryVersion=1; schema/domain versions unchanged. Existing hydrated fields/totals preserved, old backup verify and document creation work. Repeat actual migration and isolated IndexedDB rollback in final gates.',temp:temporary,cases:records.map(({before,prospective,read,...r})=>r)};
+fs.writeFileSync(path.join(out,actual?'compatibility-final.traces.json.gz':'rollback-before.traces.json.gz'),gzipSync(JSON.stringify(records)));fs.writeFileSync(path.join(out,actual?'compatibility-final.json':'rollback-before.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({passed:report.passed,cases:report.cases.length,temp:temporary}));if(!report.passed)process.exitCode=1;

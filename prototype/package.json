@@ -1,0 +1,34 @@
+{
+  "name": "chem-bio-erp-prototype",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "tokens": "node ../scripts/generate-tokens.mjs",
+    "build": "vite build",
+    "build:repo": "npm run tokens && node ../scripts/copy-review.mjs && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "npm run format:check && node --test tests/*.test.mjs",
+    "test:scope": "node scripts/run-tests.mjs",
+    "test:desktop": "node scripts/run-desktop-tests.mjs",
+    "test:erp": "node --test tests/erp.test.mjs",
+    "format": "prettier --write \"src/**/*.{js,jsx,mjs}\"",
+    "format:check": "prettier --check \"src/**/*.{js,jsx,mjs}\"",
+    "code-shape": "node scripts/code-shape.mjs"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.1.0",
+    "antd": "^6.6.5",
+    "dayjs": "^1.11.23",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "playwright": "^1.58.0",
+    "prettier": "3.9.9",
+    "vite": "^7.3.0"
+  },
+  "license": "AGPL-3.0-only"
+}

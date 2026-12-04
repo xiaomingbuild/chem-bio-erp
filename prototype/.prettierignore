@@ -1,0 +1,10 @@
+# WP-04 R1-2: only prototype/src/**/*.{js,jsx,mjs} is formatted; everything below stays untouched.
+dist/
+public/
+review-evidence/
+node_modules/
+src/style.css
+tests/
+scripts/
+workplan/
+output/

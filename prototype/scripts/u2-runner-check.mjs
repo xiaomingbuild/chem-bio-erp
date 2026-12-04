@@ -1,0 +1,23 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+const dir=path.dirname(fileURLToPath(import.meta.url)),temp=fs.mkdtempSync(path.join(os.tmpdir(),'u2-runner-'));
+fs.copyFileSync(path.join(dir,'run-desktop-tests.mjs'),path.join(temp,'run-desktop-tests.mjs'));
+const manifest=JSON.parse(fs.readFileSync(path.join(dir,'u2-desktop-manifest.json'),'utf8'));
+const write=()=>fs.writeFileSync(path.join(temp,'u2-desktop-manifest.json'),JSON.stringify(manifest));write();
+const results=[];
+function run(args,exit,check){const r=spawnSync(process.execPath,[path.join(temp,'run-desktop-tests.mjs'),...args],{encoding:'utf8'});assert.equal(r.status,exit,r.stderr+r.stdout);const line=r.stdout.split('\n').find(x=>x.startsWith('DESKTOP_RUN_SUMMARY '));const s=line?JSON.parse(line.slice(20)):null;if(check)check(s,r.stdout);results.push({args,exit:r.status,summary:s});}
+run([],2);run(['unknown'],2);run(['scenes'],1,s=>assert.equal(s.notRun,13));run(['all','scenes'],2);
+for(const name of new Set([...manifest.legacyAll,...manifest.scenes.map(r=>r.script)]))fs.writeFileSync(path.join(temp,name),'process.exit(0);\n');
+run(['list'],0,(_,out)=>assert.ok(out.includes(manifest.legacyAll[0].replace('.mjs',''))));
+run([manifest.legacyAll[0]],0,s=>assert.equal(s.passed,1));run(['all'],0,s=>assert.equal(s.passed,manifest.legacyAll.length));run(['scenes'],0,s=>assert.equal(s.passed,13));
+fs.writeFileSync(path.join(temp,manifest.scenes[0].script),'process.exit(3);\n');run(['scenes'],1,s=>{assert.equal(s.failed,1);assert.equal(s.executed,13);});
+const original=structuredClone(manifest.scenes);manifest.scenes=[];write();run(['scenes'],2);
+manifest.scenes=original.slice(1);write();run(['scenes'],2);
+manifest.scenes=[...original.slice(1),original[1]];write();run(['scenes'],2);
+manifest.scenes=original;write();fs.writeFileSync(path.join(temp,manifest.scenes[0].script),'process.exit(0);\n');run(['scenes'],0,s=>assert.equal(s.passed,13));
+const report={passed:true,cases:results.length,results,boundary:'Isolated dummy processes verify runner failure/count governance only; no ERP scenario result is claimed.'};
+fs.writeFileSync(path.join(dir,'../review-evidence/unfinished/U2/runner-validation.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({passed:true,cases:results.length}));

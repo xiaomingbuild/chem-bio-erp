@@ -1,0 +1,91 @@
+{
+  "baseline": "c38d43725d7cd6cf2d0810cdd7fa0704fe6825ee",
+  "legacyAll": [
+    "architecture-desktop.mjs",
+    "business-date-desktop.mjs",
+    "closeout-desktop.mjs",
+    "contract-asset-workflow-desktop.mjs",
+    "cross-domain-desktop.mjs",
+    "customer-refund-basis-desktop.mjs",
+    "flow-index-desktop.mjs",
+    "flow-panorama-desktop.mjs",
+    "g-review-62-form-desktop.mjs",
+    "gap60-desktop.mjs",
+    "mrb-disposition-close-desktop.mjs",
+    "production-deviation-mrb-desktop.mjs",
+    "production-finish-multisource-desktop.mjs",
+    "production-finish-output-desktop.mjs",
+    "receivable-reconciliation-desktop.mjs",
+    "revenue-approval-basis-desktop.mjs",
+    "sales-adjustment-review-desktop.mjs",
+    "shipment-weighing-review-desktop.mjs",
+    "u1-controls-desktop.mjs"
+  ],
+  "scenes": [
+    {
+      "id": "T01-PO-RCV",
+      "script": "u2-t01-po-rcv-desktop.mjs",
+      "source": "flows/F-SCENE-T01-PO-RCV.mmd"
+    },
+    {
+      "id": "T02-PO-RCV",
+      "script": "u2-t02-po-rcv-desktop.mjs",
+      "source": "flows/F-SCENE-T02-PO-RCV.mmd"
+    },
+    {
+      "id": "T03-HOLD-RELEASE",
+      "script": "u2-t03-hold-release-desktop.mjs",
+      "source": "flows/F-SCENE-T03-HOLD-RELEASE.mmd"
+    },
+    {
+      "id": "T04-INVOICE-RECEIPT",
+      "script": "u2-t04-invoice-receipt-desktop.mjs",
+      "source": "flows/F-SCENE-T04-INVOICE-RECEIPT.mmd"
+    },
+    {
+      "id": "T05-CREDIT-RETURN",
+      "script": "u2-t05-credit-return-desktop.mjs",
+      "source": "flows/F-SCENE-T05-CREDIT-RETURN.mmd"
+    },
+    {
+      "id": "T05-EARLY-INVOICE",
+      "script": "u2-t05-early-invoice-desktop.mjs",
+      "source": "flows/F-SCENE-T05-EARLY-INVOICE.mmd"
+    },
+    {
+      "id": "T06-LATE-PRICE",
+      "script": "u2-t06-late-price-desktop.mjs",
+      "source": "flows/F-SCENE-T06-LATE-PRICE.mmd"
+    },
+    {
+      "id": "T06-SALES-RETURN",
+      "script": "u2-t06-sales-return-desktop.mjs",
+      "source": "flows/F-SCENE-T06-SALES-RETURN.mmd"
+    },
+    {
+      "id": "T08-MERGE-SPLIT",
+      "script": "u2-t08-merge-split-desktop.mjs",
+      "source": "flows/F-SCENE-T08-MERGE-SPLIT.mmd"
+    },
+    {
+      "id": "T09-TRACE-SHIP",
+      "script": "u2-t09-trace-ship-desktop.mjs",
+      "source": "flows/F-SCENE-T09-TRACE-SHIP.mmd"
+    },
+    {
+      "id": "T10-INVOICE-CLEAR-REFUND",
+      "script": "u2-t10-invoice-clear-refund-desktop.mjs",
+      "source": "flows/F-SCENE-T10-INVOICE-CLEAR-REFUND.mmd"
+    },
+    {
+      "id": "T11-PAY-UNKNOWN-CONFLICT",
+      "script": "u2-t11-pay-unknown-conflict-desktop.mjs",
+      "source": "flows/F-SCENE-T11-PAY-UNKNOWN-CONFLICT.mmd"
+    },
+    {
+      "id": "T12-NEGATIVE-CREDIT-RETURN-VOUCHER",
+      "script": "u2-t12-negative-credit-return-voucher-desktop.mjs",
+      "source": "flows/F-SCENE-T12-NEGATIVE-CREDIT-RETURN-VOUCHER.mmd"
+    }
+  ]
+}

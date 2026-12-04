@@ -1,0 +1,4798 @@
+{
+  "schema": 2,
+  "revision": 16,
+  "docs": {
+    "MD-202609-0001": {
+      "id": "MD-202609-0001",
+      "code": "MD",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "产品": "生物多糖A",
+        "用途": "食品配料",
+        "目标市场": "国内",
+        "基本单位": "kg",
+        "换算系数": 1,
+        "质量模板": "食品级质量标准 V1",
+        "批次规则": "日期＋生产序号",
+        "生效日期": "2026-09-25"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "unit": "kg",
+          "factor": 1,
+          "purpose": "库存计量"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "BP-202609-0001": {
+      "id": "BP-202609-0001",
+      "code": "BP",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "主体名称": "江南生物材料有限公司",
+        "信用代码": "91610000MA00123456",
+        "角色标签": "供应商",
+        "证照有效期": "2027-12-31",
+        "账户版本": "V1"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "张经理",
+          "phone": "13800000000",
+          "bank": "工商银行",
+          "accountNo": "6222000000000000",
+          "version": "V1"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "RM-202609-0001": {
+      "id": "RM-202609-0001",
+      "code": "RM",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "资源名称": "发酵罐一号",
+        "资源类型": "储罐",
+        "容积": 10000,
+        "允许物料": "葡萄糖溶液",
+        "检定有效期": "2027-12-31",
+        "包装方式": "一次性"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "储罐 T-01",
+          "capacity": 10000,
+          "material": "葡萄糖溶液",
+          "clean": "每批清洗验收"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "PRC-202609-0001": {
+      "id": "PRC-202609-0001",
+      "code": "PRC",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "产品": "生物多糖A",
+        "适用客户": "华北食品配料有限公司",
+        "币种": "CNY",
+        "基础单价": 20,
+        "条款版本": "V1",
+        "有效日期": "2026-09-25",
+        "指标": "含量",
+        "扣减金额": 0
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "item": "葡萄糖",
+          "price": 20,
+          "index": "含量",
+          "adjust": 0,
+          "valid": "2026-09-25"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "REC-202609-0001": {
+      "id": "REC-202609-0001",
+      "code": "REC",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "产品": "生物多糖A",
+        "路线模板": "发酵工艺",
+        "配方版本": "V1",
+        "基准产量": 100,
+        "容差": 0.5,
+        "回用比例": 0.1,
+        "变更原因": "业务记录已核对"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "item": "葡萄糖",
+          "qty": 80,
+          "unit": "kg",
+          "phase": "投料",
+          "loss": 1
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "RD-202609-0001": {
+      "id": "RD-202609-0001",
+      "code": "RD",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "项目": "生物多糖A工艺优化",
+        "产品": "生物多糖A",
+        "权属协议": "技术合作协议2026-01",
+        "阶段": "试验",
+        "试验版本": "V1",
+        "设备": "发酵罐 T-01",
+        "转移包": "工艺转移包V1"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "发酵产率试验",
+          "input": 80,
+          "output": 60,
+          "result": "待分析",
+          "deviation": ""
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "PLAN-202609-0001": {
+      "id": "PLAN-202609-0001",
+      "code": "PLAN",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "生产路线": "发酵制造",
+        "产品": "生物多糖A",
+        "需求来源": "销售预测2026-10",
+        "交期": "2026-10-08",
+        "路线模板": "发酵工艺",
+        "设备": "发酵罐 T-01",
+        "开始时间": "2026-10-01T08:00",
+        "结束时间": "2026-10-02T08:00",
+        "计划数量": 100
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "item": "葡萄糖",
+          "spec": "食品级 / 25kg",
+          "unit": "kg",
+          "qty": 100,
+          "price": 20,
+          "due": "2026-09-25",
+          "batch": "RM20260901"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "PR-202609-0001": {
+      "id": "PR-202609-0001",
+      "code": "PR",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "需求日期": "2026-10-01",
+        "用途": "食品配料",
+        "成本中心": "发酵车间",
+        "管制类别": "非管制",
+        "购前凭证": "原料资质档案 2026-01",
+        "紧急原因": ""
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "item": "葡萄糖",
+          "spec": "食品级 / 25kg",
+          "unit": "kg",
+          "qty": 100,
+          "price": 20,
+          "due": "2026-09-25",
+          "batch": "RM20260901"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "SRC-202609-0001": {
+      "id": "SRC-202609-0001",
+      "code": "SRC",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "请购来源": "",
+        "寻源方式": "询比价",
+        "推荐供方": "东海原料供应有限公司",
+        "定标理由": "质量与交期符合采购要求"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "supplier": "东海原料供应有限公司",
+          "item": "葡萄糖",
+          "price": 20,
+          "tax": 13,
+          "due": "2026-09-25"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "CTR-202609-0001": {
+      "id": "CTR-202609-0001",
+      "code": "CTR",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "合同编号": "CTR-202609-0001",
+        "合同名称": "原料采购框架协议（演练）",
+        "合同方向": "采购",
+        "客商": "东海原料供应有限公司",
+        "生效日期": "2026-09-25",
+        "到期日": "2027-09-30",
+        "额度控制": "数量及金额",
+        "币种": "CNY",
+        "汇率": 1,
+        "付款条件": "月结30日",
+        "质价条款": "按检验含量折算结算价",
+        "用途": "食品配料",
+        "变更依据": "",
+        "本方签署日期": "2026-09-25",
+        "对方签署日期": "2026-09-25",
+        "签署证据": "业务记录已核对"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "item": "葡萄糖",
+          "spec": "食品级",
+          "unit": "kg",
+          "qty": 100,
+          "price": 20,
+          "tax": 0,
+          "limit": 2000,
+          "due": "2026-10-01"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "PO-202609-0001": {
+      "id": "PO-202609-0001",
+      "code": "PO",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "供应商": "东海原料供应有限公司",
+        "合同版本": "",
+        "承诺交期": "2026-10-01",
+        "收货模式": "先卸后检",
+        "币种": "CNY",
+        "汇率": 1,
+        "付款条件": "月结30日",
+        "质价条款": "按检验含量折算结算价",
+        "用途": "食品配料",
+        "交付说明": "随货提供批次检验报告"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "item": "葡萄糖",
+          "spec": "食品级 / 25kg",
+          "unit": "kg",
+          "qty": 100,
+          "price": 20,
+          "due": "2026-09-25",
+          "batch": "RM20260901"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "SUP-202609-0001": {
+      "id": "SUP-202609-0001",
+      "code": "SUP",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "供应商": "东海原料供应有限公司",
+        "信用代码": "91610000MA00123456",
+        "证照有效期": "2027-12-31",
+        "评价期间": "2026-09",
+        "样品报告": "供应商样品报告2026-01",
+        "评价依据": "业务记录已核对"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "营业执照",
+          "number": "91610000MA00123456",
+          "valid": "2027-12-31",
+          "scope": "原料供应"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "CMP-202609-0001": {
+      "id": "CMP-202609-0001",
+      "code": "CMP",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "物料": "葡萄糖",
+        "监管类别": "非管制",
+        "业务方向": "采购",
+        "许可编号": "",
+        "截止日期": "2026-09-25",
+        "适用市场": "国内",
+        "审核结论": "符合采购要求"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "适用资质有效",
+          "evidence": "资质档案V1",
+          "pass": true
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "RCV-202609-0001": {
+      "id": "RCV-202609-0001",
+      "code": "RCV",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "采购订单": "",
+        "供方批号": "G20260925",
+        "货权": "本法人",
+        "收货模式": "先卸后检",
+        "库位": "待检区 A-02",
+        "币种": "CNY",
+        "汇率": 1,
+        "毛重": 125,
+        "皮重": 25,
+        "卸货检验": "未检"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "item": "葡萄糖",
+          "batch": "RM20260925",
+          "qty": 100,
+          "unit": "kg",
+          "price": 20,
+          "location": "原料库 A-01",
+          "spec": "食品级 / 25kg"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "SET-202609-0001": {
+      "id": "SET-202609-0001",
+      "code": "SET",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "收货单": "",
+        "检验版本": "V1",
+        "处置方式": "让步",
+        "限定客户": "",
+        "币种": "CNY",
+        "汇率": 1,
+        "合同扣减": 0,
+        "让步扣减": 0
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "item": "葡萄糖",
+          "qty": 100,
+          "price": 20,
+          "adjust": 0
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "AP-202609-0001": {
+      "id": "AP-202609-0001",
+      "code": "AP",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "供应商": "东海原料供应有限公司",
+        "实收单": "",
+        "结算版本": "",
+        "发票号": "FP20260925",
+        "到期日": "2027-09-30",
+        "发票金额": 2000
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "item": "葡萄糖",
+          "qty": 100,
+          "price": 20,
+          "tax": 0,
+          "discount": 0,
+          "source": "",
+          "receiptLine": ""
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "PAY-202609-0001": {
+      "id": "PAY-202609-0001",
+      "code": "PAY",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "付款性质": "应付款",
+        "来源单": "",
+        "供应商": "东海原料供应有限公司",
+        "账户版本": "V1",
+        "银行指令": "FK20260925",
+        "申请金额": 800,
+        "银行结果": "成功"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "source": "",
+          "amount": 800,
+          "due": "2026-09-25"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "STK-202609-0001": {
+      "id": "STK-202609-0001",
+      "code": "STK",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "批次": "RM20260901",
+        "货主": "本法人",
+        "位置": "原料库 A-01",
+        "动作": "冻结",
+        "限定客户": "",
+        "冻结原因": "业务记录已核对",
+        "冻结数量": 10,
+        "解除依据": "业务记录已核对",
+        "冻结记录": "",
+        "范围起点": 0
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "batch": "RM20260901",
+          "qty": 10,
+          "reason": ""
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "ISS-202609-0001": {
+      "id": "ISS-202609-0001",
+      "code": "ISS",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "工单": "",
+        "领用部门": "发酵车间",
+        "库位": "待检区 A-02",
+        "领料说明": ""
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "item": "葡萄糖",
+          "batch": "RM20260901",
+          "qty": 100,
+          "price": 20,
+          "location": "原料库 A-01",
+          "returned": 0,
+          "unit": "kg",
+          "spec": "食品级 / 25kg"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "FIN-202609-0001": {
+      "id": "FIN-202609-0001",
+      "code": "FIN",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "工单": "",
+        "来源批": "",
+        "仓库": "成品库 C-02",
+        "来源数量": 80,
+        "留样数量": 1,
+        "损耗数量": 20
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "item": "生物多糖A",
+          "batch": "FG20260925",
+          "qty": 100,
+          "unit": "kg",
+          "location": "原料库 A-01",
+          "price": 20,
+          "spec": "食品级 / 25kg"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "MOV-202609-0001": {
+      "id": "MOV-202609-0001",
+      "code": "MOV",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "调出位置": "原料库 A-01",
+        "调入位置": "成品库 C-02",
+        "货主": "本法人",
+        "跨法人": "否",
+        "调拨用途": "普通调拨",
+        "隔离依据": ""
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "batch": "RM20260901",
+          "qty": 20,
+          "location": "成品库 C-02",
+          "rangeStart": 0
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "COUNT-202609-0001": {
+      "id": "COUNT-202609-0001",
+      "code": "COUNT",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "盘点范围": "原料库",
+        "快照时点": "2026-09-25",
+        "定额损耗": 1,
+        "差异原因": ""
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "batch": "RM20260901",
+          "location": "原料库 A-01",
+          "book": 500,
+          "actual": 498,
+          "reason": "复核实盘"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "TANK-202609-0001": {
+      "id": "TANK-202609-0001",
+      "code": "TANK",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "罐组": "原料储罐组",
+        "来源罐": "储罐 T-01",
+        "目标罐": "储罐 T-02",
+        "移动数量": 20
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "batch": "RM20260901",
+          "qty": 20,
+          "actual": 20,
+          "location": "成品库 C-02"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "WARN-202609-0001": {
+      "id": "WARN-202609-0001",
+      "code": "WARN",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "预警类型": "安全库存",
+        "物料": "葡萄糖",
+        "阈值": 0,
+        "范围": "原料库",
+        "责任人": "陈敏",
+        "处置方式": "让步",
+        "处置依据": "业务记录已核对"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "item": "葡萄糖",
+          "qty": 500,
+          "threshold": 600,
+          "owner": "陈敏"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "PKG-202609-0001": {
+      "id": "PKG-202609-0001",
+      "code": "PKG",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "客户": "华北食品配料有限公司",
+        "包装物": "25kg包装袋",
+        "原发出单": "",
+        "押金金额": 0,
+        "退款金额": 200
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "",
+          "sent": 100,
+          "received": 80,
+          "damaged": 10
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "3PL-202609-0001": {
+      "id": "3PL-202609-0001",
+      "code": "3PL",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "保管方": "示例物流仓储有限公司",
+        "货主": "本法人",
+        "回执编号": "WH20260925",
+        "差异原因": ""
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "batch": "RM20260901",
+          "book": 500,
+          "actual": 500,
+          "reason": ""
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "HAZ-202609-0001": {
+      "id": "HAZ-202609-0001",
+      "code": "HAZ",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "物料": "葡萄糖",
+        "库区": "原料库",
+        "危险属性": "普通原料",
+        "拟入数量": 10,
+        "库容上限": 100,
+        "人员资格": "仓储作业授权2026",
+        "检查证据": "业务记录已核对"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "适用资质有效",
+          "evidence": "资质档案V1",
+          "pass": true
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "QC-202609-0001": {
+      "id": "QC-202609-0001",
+      "code": "QC",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "检验类型": "原料",
+        "批次": "RM20260901",
+        "样品编号": "YP20260925",
+        "标准版本": "V1",
+        "方法版本": "V1",
+        "原始证据": "检验原始记录20260925"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "item": "含量",
+          "method": "滴定法",
+          "low": 95,
+          "high": 100,
+          "unit": "%",
+          "result": 98
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "REL-202609-0001": {
+      "id": "REL-202609-0001",
+      "code": "REL",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "批次": "RM20260901",
+        "检验版本": "V1",
+        "用途": "食品配料",
+        "限定客户": "",
+        "放行数量": 100,
+        "批记录": "生产批记录20260925",
+        "偏差结案": "无未结偏差"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "适用资质有效",
+          "evidence": "资质档案V1",
+          "pass": true
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "MRB-202609-0001": {
+      "id": "MRB-202609-0001",
+      "code": "MRB",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "批次": "RM20260901",
+        "处置数量": 10,
+        "处置方式": "让步",
+        "限定客户": "",
+        "原因": "业务记录已核对",
+        "风险依据": "业务记录已核对"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "batch": "RM20260901",
+          "qty": 10,
+          "method": "让步",
+          "reason": "含量偏差"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "SAMPLE-202609-0001": {
+      "id": "SAMPLE-202609-0001",
+      "code": "SAMPLE",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "批次": "RM20260901",
+        "留样编号": "LY20260925",
+        "位置": "原料库 A-01",
+        "留样数量": 1,
+        "到期日": "2027-09-30",
+        "仲裁依据": "业务记录已核对"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "",
+          "qty": 1,
+          "location": "",
+          "due": "2026-09-25"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "TRACE-202609-0001": {
+      "id": "TRACE-202609-0001",
+      "code": "TRACE",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "批次": "RM20260901",
+        "新报告版本": 2,
+        "改判原因": "业务记录已核对",
+        "追回数量": 0,
+        "未追回原因": "业务记录已核对",
+        "CAPA证据": "业务记录已核对"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "customer": "华北食品配料有限公司",
+          "shipped": 0,
+          "recovered": 0,
+          "reason": ""
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "SEED-202609-0001": {
+      "id": "SEED-202609-0001",
+      "code": "SEED",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "菌株": "生物多糖A生产菌株",
+        "保藏管": "JZ001",
+        "父批": "JZ20260901",
+        "代次": 1,
+        "阶段": "试验",
+        "取用数量": 1,
+        "检测依据": "业务记录已核对",
+        "种子批": "ZZ20260925"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "",
+          "generation": 1,
+          "qty": 1,
+          "target": ""
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "EXEC-202609-0001": {
+      "id": "EXEC-202609-0001",
+      "code": "EXEC",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "生产路线": "发酵制造",
+        "工单": "",
+        "设备": "发酵罐 T-01",
+        "产品": "生物多糖A",
+        "实投数量": 80,
+        "称量数量": 80,
+        "工序产出量": 60,
+        "批记录证据": "业务记录已核对"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "phase": "发酵",
+          "item": "葡萄糖",
+          "batch": "RM20260901",
+          "qty": 80,
+          "output": 60,
+          "operator": "李涛"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "CONT-202609-0001": {
+      "id": "CONT-202609-0001",
+      "code": "CONT",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "装置": "生物多糖A发酵线",
+        "期间": "2026-09",
+        "主计量源": "边界计量",
+        "期初": 100,
+        "期末": 108,
+        "边界流入": 0,
+        "边界流出": 2
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "",
+          "start": 100,
+          "end": 108,
+          "inflow": 0,
+          "outflow": 2
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "EQ-202609-0001": {
+      "id": "EQ-202609-0001",
+      "code": "EQ",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "设备": "发酵罐 T-01",
+        "工单": "",
+        "开始时间": "2026-10-01T08:00",
+        "结束时间": "2026-10-02T08:00",
+        "清洗方案": "CIP清洗规程 V1",
+        "清洗证据": "清洗验收20260925",
+        "维修状态": "已完工",
+        "复核依据": "业务记录已核对"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "CIP清洗验收",
+          "result": "已完成清洗",
+          "operator": "李涛",
+          "pass": true
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "OUT-202609-0001": {
+      "id": "OUT-202609-0001",
+      "code": "OUT",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "受托方": "江南生物材料有限公司",
+        "工单": "",
+        "发出批次": "RM20260901",
+        "发出数量": 100,
+        "收回数量": 80,
+        "在外余料": 10,
+        "批准损耗": 10,
+        "加工费": 200
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "item": "葡萄糖",
+          "batch": "RM20260901",
+          "sent": 100,
+          "received": 80,
+          "remaining": 10,
+          "loss": 10
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "RECOV-202609-0001": {
+      "id": "RECOV-202609-0001",
+      "code": "RECOV",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "来源批": "",
+        "回收物料": "回收溶液",
+        "目标路线": "原路线回用",
+        "溶液质量": 100,
+        "质量分数": 0.8,
+        "基准浓度": 0.95,
+        "允许比例": 0.25,
+        "再投数量": 20
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "item": "葡萄糖",
+          "qty": 100,
+          "concentration": 0.8,
+          "reuse": 20
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "ENV-202609-0001": {
+      "id": "ENV-202609-0001",
+      "code": "ENV",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "来源批": "",
+        "残余物名称": "发酵残渣",
+        "分类依据": "业务记录已核对",
+        "暂存位置": "环保暂存区",
+        "接收方": "示例环保服务有限公司",
+        "数量": 10,
+        "转运证据": "环保交接20260925",
+        "处理费用": 100
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "",
+          "qty": 10,
+          "actual": 10,
+          "receiver": ""
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "CUS-202609-0001": {
+      "id": "CUS-202609-0001",
+      "code": "CUS",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "客户": "华北食品配料有限公司",
+        "产品用途": "食品配料",
+        "目标市场": "国内",
+        "结算方式": "账期",
+        "信用额度": 100000,
+        "有效期": "2027-12-31",
+        "评估依据": "业务记录已核对"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "营业执照",
+          "number": "91610000MA00123456",
+          "valid": "2027-12-31",
+          "scope": "原料供应"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.488Z"
+    },
+    "SO-202609-0001": {
+      "id": "SO-202609-0001",
+      "code": "SO",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "客户": "华北食品配料有限公司",
+        "合同版本": "",
+        "用途": "食品配料",
+        "交期": "2026-10-08",
+        "结算方式": "账期",
+        "币种": "CNY",
+        "汇率": 1,
+        "付款条件": "月结30日",
+        "质价条款": "按检验含量折算结算价",
+        "交付说明": "随货提供批次检验报告"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "item": "生物多糖A",
+          "spec": "食品级 / 25kg",
+          "unit": "kg",
+          "qty": 100,
+          "price": 20,
+          "due": "2026-09-25",
+          "batch": "RM20260901"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.489Z"
+    },
+    "CREDIT-202609-0001": {
+      "id": "CREDIT-202609-0001",
+      "code": "CREDIT",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "客户": "华北食品配料有限公司",
+        "订单": "",
+        "银行流水": "YH20260925",
+        "保障方式": "混合保障",
+        "到账金额": 1000,
+        "分配金额": 800
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "source": "",
+          "amount": 800
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.489Z"
+    },
+    "SHIP-202609-0001": {
+      "id": "SHIP-202609-0001",
+      "code": "SHIP",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "销售订单": "",
+        "客户": "华北食品配料有限公司",
+        "车次": "陕A12345",
+        "库位": "待检区 A-02",
+        "签收证据": "业务记录已核对"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "item": "生物多糖A",
+          "batch": "FG20260901",
+          "qty": 100,
+          "unit": "kg",
+          "price": 20,
+          "weight": 0,
+          "spec": "食品级 / 25kg"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.489Z"
+    },
+    "AR-202609-0001": {
+      "id": "AR-202609-0001",
+      "code": "AR",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "销售订单": "",
+        "交付证据": "业务记录已核对",
+        "收款权": "无条件应收",
+        "收入金额": 800,
+        "开票金额": 800,
+        "条件解除依据": "业务记录已核对"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "source": "",
+          "amount": 800,
+          "right": "无条件应收"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.489Z"
+    },
+    "RET-202609-0001": {
+      "id": "RET-202609-0001",
+      "code": "RET",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "原发货单": "",
+        "批次": "RM20260901",
+        "原因": "业务记录已核对",
+        "处理方式": "退回待检",
+        "退货数量": 10,
+        "退款金额": 200,
+        "红票依据": "业务记录已核对"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "batch": "RM20260901",
+          "sourceLine": "",
+          "qty": 100,
+          "price": 20,
+          "item": "葡萄糖",
+          "unit": "kg",
+          "spec": "食品级 / 25kg"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.489Z"
+    },
+    "EXPORT-202609-0001": {
+      "id": "EXPORT-202609-0001",
+      "code": "EXPORT",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "订单": "",
+        "目的市场": "东南亚",
+        "币种": "CNY",
+        "汇率": 1,
+        "贸易条款": "FOB",
+        "报关单": "BG20260925",
+        "提单": "TD20260925",
+        "收结汇依据": "业务记录已核对"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "装箱单",
+          "number": "ZX20260925",
+          "due": "2026-09-25",
+          "received": true
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.489Z"
+    },
+    "CO-202609-0001": {
+      "id": "CO-202609-0001",
+      "code": "CO",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "期间": "2026-09",
+        "成本对象": "生物多糖A生产",
+        "计算方法": "实际成本",
+        "发出计价方法": "月末加权平均",
+        "在制方法": "约当产量",
+        "政策依据": "业务记录已核对"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "生物多糖A生产",
+          "type": "直接材料",
+          "basis": "实际耗用"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.489Z"
+    },
+    "ALLOC-202609-0001": {
+      "id": "ALLOC-202609-0001",
+      "code": "ALLOC",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "期间": "2026-09",
+        "成本对象": "生物多糖A生产",
+        "来源事件": "",
+        "费用池": 100
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "object": "生物多糖A发酵工单",
+          "driver": 1,
+          "amount": 100
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.489Z"
+    },
+    "WIP-202609-0001": {
+      "id": "WIP-202609-0001",
+      "code": "WIP",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "期间": "2026-09",
+        "工单": "",
+        "期初成本": 0,
+        "本期投入": 1000,
+        "完工数量": 60,
+        "在制数量": 20,
+        "材料完工程度": 1,
+        "加工完工程度": 0.5
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "object": "生物多糖A生产",
+          "input": 1000,
+          "completed": 60,
+          "wip": 20,
+          "equivalent": 0.5
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.489Z"
+    },
+    "JOINT-202609-0001": {
+      "id": "JOINT-202609-0001",
+      "code": "JOINT",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "联合批": "LP20260925",
+        "分配方法": "相对售价",
+        "联合成本": 1000,
+        "回收价值": 100
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "item": "葡萄糖",
+          "qty": 60,
+          "price": 20,
+          "allocated": 900
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.489Z"
+    },
+    "LOSS-202609-0001": {
+      "id": "LOSS-202609-0001",
+      "code": "LOSS",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "批次": "RM20260901",
+        "处置单": "",
+        "损失分类": "正常损失",
+        "账面金额": 100,
+        "残值": 0,
+        "赔偿": 0,
+        "调整金额": 100
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "batch": "RM20260901",
+          "book": 100,
+          "salvage": 0,
+          "compensation": 0
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.489Z"
+    },
+    "VAR-202609-0001": {
+      "id": "VAR-202609-0001",
+      "code": "VAR",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "期间": "2026-09",
+        "产品族": "发酵多糖",
+        "实际成本": 1000,
+        "标准成本": 900,
+        "改进依据": "业务记录已核对"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "object": "",
+          "qty": 100,
+          "amount": 100
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.489Z"
+    },
+    "VOUCH-202609-0001": {
+      "id": "VOUCH-202609-0001",
+      "code": "VOUCH",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "账簿": "主账簿",
+        "期间": "2026-09",
+        "来源事件": "",
+        "调整依据": "业务记录已核对"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "summary": "原材料采购",
+          "account": "1403 原材料",
+          "aux": "东海原料供应有限公司",
+          "debit": 100,
+          "credit": 0
+        },
+        {
+          "id": "L2",
+          "summary": "原材料采购",
+          "account": "2202 应付账款",
+          "aux": "东海原料供应有限公司",
+          "debit": 0,
+          "credit": 100
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.489Z"
+    },
+    "CLOSE-202609-0001": {
+      "id": "CLOSE-202609-0001",
+      "code": "CLOSE",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "期间": "2026-09",
+        "成本版本": "V1",
+        "数量差异": 0,
+        "未计价数量": 0,
+        "对账差额": 0,
+        "关闭依据": "业务记录已核对"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "业务与总账勾稽",
+          "result": "待检查"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.489Z"
+    },
+    "FA-202609-0001": {
+      "id": "FA-202609-0001",
+      "code": "FA",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "项目": "生物多糖A工艺优化",
+        "设备": "发酵罐 T-01",
+        "预算": 12000,
+        "可使用日期": "2026-09-25",
+        "折旧方法": "直线法",
+        "资产原值": 10000,
+        "验收依据": "业务记录已核对"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "发酵设备",
+          "value": 10000,
+          "life": 10,
+          "residual": 5
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.489Z"
+    },
+    "CASH-202609-0001": {
+      "id": "CASH-202609-0001",
+      "code": "CASH",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "银行流水": "YH20260925",
+        "客户": "华北食品配料有限公司",
+        "订单": "",
+        "来源单": "",
+        "到账金额": 1000,
+        "核销金额": 800
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "source": "",
+          "amount": 800
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.489Z"
+    },
+    "AUTH-202609-0001": {
+      "id": "AUTH-202609-0001",
+      "code": "AUTH",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "岗位": "仓库员",
+        "组织范围": "示例化工生物 · 一工厂",
+        "代理起止": "2026-09-25 至 2026-10-25",
+        "互斥职责": "经办与审核分离",
+        "规则版本": "V1"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "user": "陈敏",
+          "role": "经办员",
+          "scope": "示例化工生物 · 一工厂",
+          "operation": "查看、创建、提交"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.489Z"
+    },
+    "EVENT-202609-0001": {
+      "id": "EVENT-202609-0001",
+      "code": "EVENT",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "来源系统": "ERP",
+        "对象": "采购订单",
+        "原指令": "",
+        "责任岗位": "采购员",
+        "结果状态": "已恢复",
+        "重试原因": "业务记录已核对"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "单据同步",
+          "reason": "外部回执超时",
+          "resolution": "已核对原指令回执"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.489Z"
+    },
+    "MIG-202609-0001": {
+      "id": "MIG-202609-0001",
+      "code": "MIG",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "迁移对象": "期初库存",
+        "批次号": "QC20260925",
+        "基准日": "2026-09-25",
+        "数量差额": 0,
+        "金额差额": 0
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "item": "葡萄糖",
+          "batch": "RM20260901",
+          "qty": 100,
+          "price": 20,
+          "location": "原料库 A-01",
+          "unit": "kg",
+          "spec": "食品级 / 25kg"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.489Z"
+    },
+    "BP-202609-0002": {
+      "id": "BP-202609-0002",
+      "code": "BP",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "赵颖",
+      "maker": "u5",
+      "version": 1,
+      "status": "已完成",
+      "approval": "已批准",
+      "execution": "已执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "主体名称": "东海原料供应有限公司",
+        "信用代码": "91610000MA00123456",
+        "角色标签": "供应商",
+        "证照有效期": "2027-12-31",
+        "账户版本": "V1"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "张经理",
+          "phone": "13800000000",
+          "bank": "工商银行",
+          "accountNo": "6222000000000000",
+          "version": "V1"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.489Z",
+      "result": "有效档案"
+    },
+    "BP-202609-0003": {
+      "id": "BP-202609-0003",
+      "code": "BP",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "赵颖",
+      "maker": "u5",
+      "version": 1,
+      "status": "已完成",
+      "approval": "已批准",
+      "execution": "已执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "主体名称": "江南生物材料有限公司",
+        "信用代码": "91610000MA00123456",
+        "角色标签": "供应商",
+        "证照有效期": "2027-12-31",
+        "账户版本": "V1"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "张经理",
+          "phone": "13800000000",
+          "bank": "工商银行",
+          "accountNo": "6222000000000000",
+          "version": "V1"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.489Z",
+      "result": "有效档案"
+    },
+    "BP-202609-0004": {
+      "id": "BP-202609-0004",
+      "code": "BP",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "赵颖",
+      "maker": "u5",
+      "version": 1,
+      "status": "已完成",
+      "approval": "已批准",
+      "execution": "已执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "主体名称": "华北食品配料有限公司",
+        "信用代码": "91610000MA00123456",
+        "角色标签": "客户",
+        "证照有效期": "2027-12-31",
+        "账户版本": "V1"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "张经理",
+          "phone": "13800000000",
+          "bank": "工商银行",
+          "accountNo": "6222000000000000",
+          "version": "V1"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.489Z",
+      "result": "有效档案"
+    },
+    "BP-202609-0005": {
+      "id": "BP-202609-0005",
+      "code": "BP",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "赵颖",
+      "maker": "u5",
+      "version": 1,
+      "status": "已完成",
+      "approval": "已批准",
+      "execution": "已执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "主体名称": "华东生物科技有限公司",
+        "信用代码": "91610000MA00123456",
+        "角色标签": "客户",
+        "证照有效期": "2027-12-31",
+        "账户版本": "V1"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "张经理",
+          "phone": "13800000000",
+          "bank": "工商银行",
+          "accountNo": "6222000000000000",
+          "version": "V1"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.489Z",
+      "result": "有效档案"
+    },
+    "MD-202609-0002": {
+      "id": "MD-202609-0002",
+      "code": "MD",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "赵颖",
+      "maker": "u5",
+      "version": 1,
+      "status": "已完成",
+      "approval": "已批准",
+      "execution": "已执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "产品": "葡萄糖",
+        "用途": "食品配料",
+        "目标市场": "国内",
+        "基本单位": "kg",
+        "换算系数": 1,
+        "质量模板": "食品级质量标准 V1",
+        "批次规则": "日期＋生产序号",
+        "生效日期": "2026-09-25"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "unit": "kg",
+          "factor": 1,
+          "purpose": "库存计量"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.490Z",
+      "result": "有效档案"
+    },
+    "MD-202609-0003": {
+      "id": "MD-202609-0003",
+      "code": "MD",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "赵颖",
+      "maker": "u5",
+      "version": 1,
+      "status": "已完成",
+      "approval": "已批准",
+      "execution": "已执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "产品": "玉米淀粉",
+        "用途": "食品配料",
+        "目标市场": "国内",
+        "基本单位": "kg",
+        "换算系数": 1,
+        "质量模板": "食品级质量标准 V1",
+        "批次规则": "日期＋生产序号",
+        "生效日期": "2026-09-25"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "unit": "kg",
+          "factor": 1,
+          "purpose": "库存计量"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.490Z",
+      "result": "有效档案"
+    },
+    "MD-202609-0004": {
+      "id": "MD-202609-0004",
+      "code": "MD",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "赵颖",
+      "maker": "u5",
+      "version": 1,
+      "status": "已完成",
+      "approval": "已批准",
+      "execution": "已执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "产品": "生物多糖A",
+        "用途": "食品配料",
+        "目标市场": "国内",
+        "基本单位": "kg",
+        "换算系数": 1,
+        "质量模板": "食品级质量标准 V1",
+        "批次规则": "日期＋生产序号",
+        "生效日期": "2026-09-25"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "unit": "kg",
+          "factor": 1,
+          "purpose": "库存计量"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.490Z",
+      "result": "有效档案"
+    },
+    "MD-202609-0005": {
+      "id": "MD-202609-0005",
+      "code": "MD",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "赵颖",
+      "maker": "u5",
+      "version": 1,
+      "status": "已完成",
+      "approval": "已批准",
+      "execution": "已执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "产品": "生物多糖B",
+        "用途": "食品配料",
+        "目标市场": "国内",
+        "基本单位": "kg",
+        "换算系数": 1,
+        "质量模板": "食品级质量标准 V1",
+        "批次规则": "日期＋生产序号",
+        "生效日期": "2026-09-25"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "unit": "kg",
+          "factor": 1,
+          "purpose": "库存计量"
+        }
+      ],
+      "attachments": [],
+      "source": null,
+      "sourceLines": [],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.490Z",
+      "result": "有效档案"
+    },
+    "CTR-202609-0002": {
+      "id": "CTR-202609-0002",
+      "code": "CTR",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-18",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 6,
+      "status": "已完成",
+      "approval": "已批准",
+      "execution": "已登记签署",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "合同编号": "AUD-CTR-202609-0002",
+        "合同名称": "独立样本合同",
+        "合同方向": "销售",
+        "客商": "华北食品配料有限公司",
+        "生效日期": "2026-09-19",
+        "到期日": "2026-12-31",
+        "额度控制": "数量及金额",
+        "币种": "USD",
+        "汇率": 7.13,
+        "付款条件": "验收后37日",
+        "质价条款": "含量每偏离0.4%按约定复核",
+        "用途": "食品原料",
+        "变更依据": "",
+        "本方签署日期": "2026-09-18",
+        "对方签署日期": "2026-09-18",
+        "签署证据": "AUD扫描件SHA-37"
+      },
+      "lines": [
+        {
+          "id": "A",
+          "item": "生物多糖A",
+          "spec": "食品专用A",
+          "unit": "kg",
+          "qty": 8.6,
+          "price": 31.27,
+          "tax": 9,
+          "limit": 500,
+          "due": "2026-10-13",
+          "unitFactor": 1,
+          "unitRule": "CFG-000005",
+          "unitVersion": 1
+        },
+        {
+          "id": "B",
+          "item": "生物多糖A",
+          "spec": "食品专用B",
+          "unit": "kg",
+          "qty": 5.15,
+          "price": 13.19,
+          "tax": 9,
+          "limit": 200,
+          "due": "2026-10-13",
+          "unitFactor": 1,
+          "unitRule": "CFG-000005",
+          "unitVersion": 1
+        }
+      ],
+      "attachments": [
+        {
+          "id": "ATT-AUD",
+          "name": "signed.txt",
+          "data": "data:text/plain;base64,QVVE",
+          "size": 3,
+          "scope": "签署证据"
+        }
+      ],
+      "source": null,
+      "sourceLines": [],
+      "events": [
+        "EV000001",
+        "EV000002",
+        "EV000003",
+        "EV000004",
+        "EV000005",
+        "EV000006"
+      ],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.491Z",
+      "operationFailure": null,
+      "contractApproval": "{\"org\":\"示例化工生物 · 一工厂\",\"date\":\"2026-09-18\",\"fields\":{\"合同编号\":\"AUD-CTR-202609-0002\",\"合同名称\":\"独立样本合同\",\"合同方向\":\"销售\",\"客商\":\"华北食品配料有限公司\",\"生效日期\":\"2026-09-19\",\"到期日\":\"2026-12-31\",\"额度控制\":\"数量及金额\",\"币种\":\"USD\",\"汇率\":7.13,\"付款条件\":\"验收后37日\",\"质价条款\":\"含量每偏离0.4%按约定复核\",\"用途\":\"食品原料\",\"变更依据\":\"\"},\"lines\":[{\"id\":\"A\",\"item\":\"生物多糖A\",\"spec\":\"食品专用A\",\"unit\":\"kg\",\"qty\":8.6,\"price\":31.27,\"tax\":9,\"limit\":500,\"due\":\"2026-10-13\",\"unitFactor\":1,\"unitRule\":\"CFG-000005\",\"unitVersion\":1},{\"id\":\"B\",\"item\":\"生物多糖A\",\"spec\":\"食品专用B\",\"unit\":\"kg\",\"qty\":5.15,\"price\":13.19,\"tax\":9,\"limit\":200,\"due\":\"2026-10-13\",\"unitFactor\":1,\"unitRule\":\"CFG-000005\",\"unitVersion\":1}]}",
+      "approvalPlan": {
+        "rule": "CFG-000037",
+        "steps": [
+          "u2"
+        ],
+        "index": 1,
+        "approvals": [
+          {
+            "user": "u2",
+            "rule": "CFG-000037",
+            "index": 0
+          }
+        ]
+      },
+      "snapshot": {
+        "fields": {
+          "合同编号": "AUD-CTR-202609-0002",
+          "合同名称": "独立样本合同",
+          "合同方向": "销售",
+          "客商": "华北食品配料有限公司",
+          "生效日期": "2026-09-19",
+          "到期日": "2026-12-31",
+          "额度控制": "数量及金额",
+          "币种": "USD",
+          "汇率": 7.13,
+          "付款条件": "验收后37日",
+          "质价条款": "含量每偏离0.4%按约定复核",
+          "用途": "食品原料",
+          "变更依据": "",
+          "本方签署日期": "",
+          "对方签署日期": "",
+          "签署证据": ""
+        },
+        "lines": [
+          {
+            "id": "A",
+            "item": "生物多糖A",
+            "spec": "食品专用A",
+            "unit": "kg",
+            "qty": 8.6,
+            "price": 31.27,
+            "tax": 9,
+            "limit": 500,
+            "due": "2026-10-13",
+            "unitFactor": 1,
+            "unitRule": "CFG-000005",
+            "unitVersion": 1
+          },
+          {
+            "id": "B",
+            "item": "生物多糖A",
+            "spec": "食品专用B",
+            "unit": "kg",
+            "qty": 5.15,
+            "price": 13.19,
+            "tax": 9,
+            "limit": 200,
+            "due": "2026-10-13",
+            "unitFactor": 1,
+            "unitRule": "CFG-000005",
+            "unitVersion": 1
+          }
+        ],
+        "date": "2026-09-18",
+        "version": 2
+      },
+      "reviewer": "王宁",
+      "reviewNote": "审核通过",
+      "contractVersion": 1,
+      "result": "合同 AUD-CTR-202609-0002 V1 已登记签署，生效日 2026-09-19"
+    },
+    "SO-202609-0002": {
+      "id": "SO-202609-0002",
+      "code": "SO",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-23",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 4,
+      "status": "已完成",
+      "approval": "已批准",
+      "execution": "全部转单",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "客户": "华北食品配料有限公司",
+        "合同版本": "CTR-202609-0002",
+        "用途": "食品原料",
+        "交期": "2026-10-08",
+        "结算方式": "账期",
+        "币种": "USD",
+        "汇率": 7.13,
+        "付款条件": "验收后37日",
+        "质价条款": "含量每偏离0.4%按约定复核",
+        "交付说明": "随货提供批次检验报告"
+      },
+      "lines": [
+        {
+          "id": "A",
+          "item": "生物多糖A",
+          "spec": "食品专用A",
+          "unit": "kg",
+          "qty": 3.25,
+          "price": 31.27,
+          "tax": 9,
+          "limit": 500,
+          "due": "2026-10-13",
+          "unitFactor": 1,
+          "unitRule": "CFG-000005",
+          "unitVersion": 1,
+          "contractLine": "A"
+        },
+        {
+          "id": "B",
+          "item": "生物多糖A",
+          "spec": "食品专用B",
+          "unit": "kg",
+          "qty": 2.15,
+          "price": 13.19,
+          "tax": 9,
+          "limit": 200,
+          "due": "2026-10-13",
+          "unitFactor": 1,
+          "unitRule": "CFG-000005",
+          "unitVersion": 1,
+          "contractLine": "B"
+        }
+      ],
+      "attachments": [],
+      "source": "CTR-202609-0002",
+      "sourceLines": [],
+      "events": [
+        "EV000007",
+        "EV000008",
+        "EV000009",
+        "EV000010",
+        "EV000011"
+      ],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.500Z",
+      "contractTerms": {
+        "payment": "验收后37日",
+        "quality": "含量每偏离0.4%按约定复核",
+        "purpose": "食品原料",
+        "change": ""
+      },
+      "contractRef": {
+        "source": "CTR-202609-0002",
+        "key": "CTR-202609-0002",
+        "version": 1,
+        "org": "示例化工生物 · 一工厂"
+      },
+      "approvedContractOrder": "{\"org\":\"示例化工生物 · 一工厂\",\"date\":\"2026-09-23\",\"version\":\"CTR-202609-0002\",\"party\":\"华北食品配料有限公司\",\"currency\":\"USD\",\"exchange\":7.13,\"terms\":{\"payment\":\"验收后37日\",\"quality\":\"含量每偏离0.4%按约定复核\",\"purpose\":\"食品原料\",\"change\":\"\"},\"headers\":[\"验收后37日\",\"含量每偏离0.4%按约定复核\",\"食品原料\"],\"lines\":[{\"id\":\"A\",\"contractLine\":\"A\",\"item\":\"生物多糖A\",\"spec\":\"食品专用A\",\"unit\":\"kg\",\"unitFactor\":1,\"unitRule\":\"CFG-000005\",\"unitVersion\":1,\"qty\":3.25,\"price\":31.27,\"tax\":9},{\"id\":\"B\",\"contractLine\":\"B\",\"item\":\"生物多糖A\",\"spec\":\"食品专用B\",\"unit\":\"kg\",\"unitFactor\":1,\"unitRule\":\"CFG-000005\",\"unitVersion\":1,\"qty\":2.15,\"price\":13.19,\"tax\":9}]}",
+      "approvalPlan": {
+        "rule": "CFG-000037",
+        "steps": [
+          "u2"
+        ],
+        "index": 1,
+        "approvals": [
+          {
+            "user": "u2",
+            "rule": "CFG-000037",
+            "index": 0
+          }
+        ]
+      },
+      "snapshot": {
+        "fields": {
+          "客户": "华北食品配料有限公司",
+          "合同版本": "CTR-202609-0002",
+          "用途": "食品原料",
+          "交期": "2026-10-08",
+          "结算方式": "账期",
+          "币种": "USD",
+          "汇率": 7.13,
+          "付款条件": "验收后37日",
+          "质价条款": "含量每偏离0.4%按约定复核",
+          "交付说明": "随货提供批次检验报告"
+        },
+        "lines": [
+          {
+            "id": "A",
+            "item": "生物多糖A",
+            "spec": "食品专用A",
+            "unit": "kg",
+            "qty": 3.25,
+            "price": 31.27,
+            "tax": 9,
+            "limit": 500,
+            "due": "2026-10-13",
+            "unitFactor": 1,
+            "unitRule": "CFG-000005",
+            "unitVersion": 1,
+            "contractLine": "A"
+          },
+          {
+            "id": "B",
+            "item": "生物多糖A",
+            "spec": "食品专用B",
+            "unit": "kg",
+            "qty": 2.15,
+            "price": 13.19,
+            "tax": 9,
+            "limit": 200,
+            "due": "2026-10-13",
+            "unitFactor": 1,
+            "unitRule": "CFG-000005",
+            "unitVersion": 1,
+            "contractLine": "B"
+          }
+        ],
+        "date": "2026-09-23",
+        "version": 1
+      },
+      "operationFailure": null,
+      "reviewer": "王宁",
+      "reviewNote": "审核通过",
+      "credit": 92683,
+      "commitment": 92683,
+      "pre": 0,
+      "result": "已生成 SHIP-202609-0002"
+    },
+    "SHIP-202609-0002": {
+      "id": "SHIP-202609-0002",
+      "code": "SHIP",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 6,
+      "status": "已完成",
+      "approval": "已批准",
+      "execution": "已执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "销售订单": "SO-202609-0002",
+        "客户": "华北食品配料有限公司",
+        "车次": "陕A12345",
+        "库位": "待检区 A-02",
+        "签收证据": "MULTI来源签收",
+        "合同版本": "CTR-202609-0002",
+        "用途": "食品原料",
+        "交期": "2026-10-08",
+        "结算方式": "账期",
+        "币种": "USD",
+        "汇率": 7.13,
+        "付款条件": "验收后37日",
+        "质价条款": "含量每偏离0.4%按约定复核",
+        "交付说明": "随货提供批次检验报告"
+      },
+      "lines": [
+        {
+          "id": "A",
+          "item": "生物多糖A",
+          "spec": "食品专用A",
+          "unit": "kg",
+          "qty": 3.25,
+          "price": 31.27,
+          "tax": 9,
+          "limit": 500,
+          "due": "2026-10-13",
+          "unitFactor": 1,
+          "unitRule": "CFG-000005",
+          "unitVersion": 1,
+          "contractLine": "A",
+          "sourceLine": "A",
+          "batch": "FG20260901",
+          "weight": 3.25,
+          "issuedCost": 4875
+        },
+        {
+          "id": "B",
+          "item": "生物多糖A",
+          "spec": "食品专用B",
+          "unit": "kg",
+          "qty": 2.15,
+          "price": 13.19,
+          "tax": 9,
+          "limit": 200,
+          "due": "2026-10-13",
+          "unitFactor": 1,
+          "unitRule": "CFG-000005",
+          "unitVersion": 1,
+          "contractLine": "B",
+          "sourceLine": "B",
+          "batch": "FG20260901",
+          "weight": 2.15,
+          "issuedCost": 3225
+        }
+      ],
+      "attachments": [],
+      "source": "SO-202609-0002",
+      "sourceLines": [
+        {
+          "source": "SO-202609-0002",
+          "line": "A",
+          "qty": 3.25
+        },
+        {
+          "source": "SO-202609-0002",
+          "line": "B",
+          "qty": 2.15
+        }
+      ],
+      "events": [
+        "EV000012",
+        "EV000013",
+        "EV000014",
+        "EV000015",
+        "EV000016"
+      ],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.506Z",
+      "operationFailure": null,
+      "approvalPlan": {
+        "rule": "CFG-000037",
+        "steps": [
+          "u2"
+        ],
+        "index": 1,
+        "approvals": [
+          {
+            "user": "u2",
+            "rule": "CFG-000037",
+            "index": 0
+          }
+        ]
+      },
+      "snapshot": {
+        "fields": {
+          "销售订单": "SO-202609-0002",
+          "客户": "华北食品配料有限公司",
+          "车次": "陕A12345",
+          "库位": "待检区 A-02",
+          "签收证据": "业务记录已核对",
+          "合同版本": "CTR-202609-0002",
+          "用途": "食品原料",
+          "交期": "2026-10-08",
+          "结算方式": "账期",
+          "币种": "USD",
+          "汇率": 7.13,
+          "付款条件": "验收后37日",
+          "质价条款": "含量每偏离0.4%按约定复核",
+          "交付说明": "随货提供批次检验报告"
+        },
+        "lines": [
+          {
+            "id": "A",
+            "item": "生物多糖A",
+            "spec": "食品专用A",
+            "unit": "kg",
+            "qty": 3.25,
+            "price": 31.27,
+            "tax": 9,
+            "limit": 500,
+            "due": "2026-10-13",
+            "unitFactor": 1,
+            "unitRule": "CFG-000005",
+            "unitVersion": 1,
+            "contractLine": "A",
+            "sourceLine": "A",
+            "batch": "FG20260901",
+            "weight": 3.25
+          },
+          {
+            "id": "B",
+            "item": "生物多糖A",
+            "spec": "食品专用B",
+            "unit": "kg",
+            "qty": 2.15,
+            "price": 13.19,
+            "tax": 9,
+            "limit": 200,
+            "due": "2026-10-13",
+            "unitFactor": 1,
+            "unitRule": "CFG-000005",
+            "unitVersion": 1,
+            "contractLine": "B",
+            "sourceLine": "B",
+            "batch": "FG20260901",
+            "weight": 2.15
+          }
+        ],
+        "date": "2026-09-25",
+        "version": 2
+      },
+      "reviewer": "王宁",
+      "reviewNote": "审核通过",
+      "deliveryCost": 8100,
+      "shippedAmount": 92683,
+      "deliveryStatus": "部分交付",
+      "result": "业务处理已完成"
+    },
+    "AR-202609-0002": {
+      "id": "AR-202609-0002",
+      "code": "AR",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "owner": "陈敏",
+      "maker": "u1",
+      "version": 1,
+      "status": "草稿",
+      "approval": "未提交",
+      "execution": "未执行",
+      "quality": null,
+      "financial": null,
+      "fields": {
+        "销售订单": "SO-202609-0002",
+        "交付证据": "SHIP-202609-0002",
+        "收款权": "无条件应收",
+        "收入金额": 926.83,
+        "开票金额": 926.83,
+        "条件解除依据": "业务记录已核对"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "source": "SHIP-202609-0002",
+          "amount": 926.83,
+          "right": "无条件应收"
+        }
+      ],
+      "attachments": [],
+      "source": "SHIP-202609-0002",
+      "sourceLines": [
+        {
+          "source": "SHIP-202609-0002",
+          "line": "L1",
+          "qty": 0
+        }
+      ],
+      "events": [],
+      "exception": null,
+      "createdAt": "2026-09-30T00:17:37.516Z"
+    }
+  },
+  "events": [
+    {
+      "id": "EV000001",
+      "document": "CTR-202609-0002",
+      "code": "CTR",
+      "org": "示例化工生物 · 一工厂",
+      "user": "陈敏",
+      "action": "新建",
+      "detail": "创建草稿",
+      "time": "2026-09-30T00:17:37.491Z",
+      "version": 1
+    },
+    {
+      "id": "EV000002",
+      "document": "CTR-202609-0002",
+      "code": "CTR",
+      "org": "示例化工生物 · 一工厂",
+      "user": "陈敏",
+      "action": "保存",
+      "detail": "草稿已保存",
+      "time": "2026-09-30T00:17:37.493Z",
+      "version": 2
+    },
+    {
+      "id": "EV000003",
+      "document": "CTR-202609-0002",
+      "code": "CTR",
+      "org": "示例化工生物 · 一工厂",
+      "user": "陈敏",
+      "action": "提交审核",
+      "detail": "待审核",
+      "time": "2026-09-30T00:17:37.494Z",
+      "version": 3
+    },
+    {
+      "id": "EV000004",
+      "document": "CTR-202609-0002",
+      "code": "CTR",
+      "org": "示例化工生物 · 一工厂",
+      "user": "王宁",
+      "action": "批准",
+      "detail": "已批准",
+      "time": "2026-09-30T00:17:37.496Z",
+      "version": 4
+    },
+    {
+      "id": "EV000005",
+      "document": "CTR-202609-0002",
+      "code": "CTR",
+      "org": "示例化工生物 · 一工厂",
+      "user": "李涛",
+      "action": "保存",
+      "detail": "执行数据已保存",
+      "time": "2026-09-30T00:17:37.497Z",
+      "version": 5
+    },
+    {
+      "id": "EV000006",
+      "document": "CTR-202609-0002",
+      "code": "CTR",
+      "org": "示例化工生物 · 一工厂",
+      "user": "李涛",
+      "action": "登记签署并生效",
+      "detail": "合同 AUD-CTR-202609-0002 V1 已登记签署，生效日 2026-09-19",
+      "time": "2026-09-30T00:17:37.499Z",
+      "version": 6
+    },
+    {
+      "id": "EV000007",
+      "document": "SO-202609-0002",
+      "code": "SO",
+      "org": "示例化工生物 · 一工厂",
+      "user": "陈敏",
+      "action": "新建",
+      "detail": "创建草稿",
+      "time": "2026-09-30T00:17:37.500Z",
+      "version": 1
+    },
+    {
+      "id": "EV000008",
+      "document": "SO-202609-0002",
+      "code": "SO",
+      "org": "示例化工生物 · 一工厂",
+      "user": "陈敏",
+      "action": "承接合同",
+      "detail": "AUD-CTR-202609-0002 V1",
+      "time": "2026-09-30T00:17:37.500Z",
+      "version": 1
+    },
+    {
+      "id": "EV000009",
+      "document": "SO-202609-0002",
+      "code": "SO",
+      "org": "示例化工生物 · 一工厂",
+      "user": "陈敏",
+      "action": "提交审核",
+      "detail": "待审核",
+      "time": "2026-09-30T00:17:37.503Z",
+      "version": 2
+    },
+    {
+      "id": "EV000010",
+      "document": "SO-202609-0002",
+      "code": "SO",
+      "org": "示例化工生物 · 一工厂",
+      "user": "王宁",
+      "action": "批准",
+      "detail": "已批准",
+      "time": "2026-09-30T00:17:37.504Z",
+      "version": 3
+    },
+    {
+      "id": "EV000011",
+      "document": "SO-202609-0002",
+      "code": "SO",
+      "org": "示例化工生物 · 一工厂",
+      "user": "李涛",
+      "action": "生成发货单",
+      "detail": "已生成 SHIP-202609-0002",
+      "time": "2026-09-30T00:17:37.506Z",
+      "version": 4
+    },
+    {
+      "id": "EV000012",
+      "document": "SHIP-202609-0002",
+      "code": "SHIP",
+      "org": "示例化工生物 · 一工厂",
+      "user": "陈敏",
+      "action": "保存",
+      "detail": "草稿已保存",
+      "time": "2026-09-30T00:17:37.508Z",
+      "version": 2
+    },
+    {
+      "id": "EV000013",
+      "document": "SHIP-202609-0002",
+      "code": "SHIP",
+      "org": "示例化工生物 · 一工厂",
+      "user": "陈敏",
+      "action": "提交审核",
+      "detail": "待审核",
+      "time": "2026-09-30T00:17:37.510Z",
+      "version": 3
+    },
+    {
+      "id": "EV000014",
+      "document": "SHIP-202609-0002",
+      "code": "SHIP",
+      "org": "示例化工生物 · 一工厂",
+      "user": "王宁",
+      "action": "批准",
+      "detail": "已批准",
+      "time": "2026-09-30T00:17:37.511Z",
+      "version": 4
+    },
+    {
+      "id": "EV000015",
+      "document": "SHIP-202609-0002",
+      "code": "SHIP",
+      "org": "示例化工生物 · 一工厂",
+      "user": "李涛",
+      "action": "保存",
+      "detail": "执行数据已保存",
+      "time": "2026-09-30T00:17:37.514Z",
+      "version": 5
+    },
+    {
+      "id": "EV000016",
+      "document": "SHIP-202609-0002",
+      "code": "SHIP",
+      "org": "示例化工生物 · 一工厂",
+      "user": "李涛",
+      "action": "确认发货",
+      "detail": "业务处理已完成",
+      "time": "2026-09-30T00:17:37.516Z",
+      "version": 6
+    },
+    {
+      "id": "EV3-000001",
+      "document": "DELIVERY-000001",
+      "code": "CFG",
+      "org": "示例化工生物 · 一工厂",
+      "user": "李涛",
+      "actor": "u3",
+      "action": "确认交付",
+      "detail": "独立多行签收1",
+      "time": "2026-09-30T00:17:37.519Z"
+    }
+  ],
+  "batches": [
+    {
+      "id": "RM20260901",
+      "item": "葡萄糖",
+      "qty": 500,
+      "unit": "kg",
+      "location": "原料库 A-01",
+      "org": "示例化工生物 · 一工厂",
+      "quality": "已放行",
+      "freeze": 0,
+      "cost": 1000000,
+      "ranges": [
+        {
+          "start": 0,
+          "end": 500
+        }
+      ],
+      "rangeEnd": 500
+    },
+    {
+      "id": "FG20260901",
+      "item": "生物多糖A",
+      "qty": 194.6,
+      "unit": "kg",
+      "location": "成品库 C-02",
+      "org": "示例化工生物 · 一工厂",
+      "quality": "已放行",
+      "freeze": 0,
+      "cost": 291900,
+      "ranges": [
+        {
+          "start": 5.4,
+          "end": 200
+        }
+      ],
+      "rangeEnd": 200
+    }
+  ],
+  "moves": [
+    {
+      "id": "MV3-000001",
+      "document": "SHIP-202609-0002",
+      "batch": "FG20260901",
+      "item": "生物多糖A",
+      "qty": -3.25,
+      "type": "销售出库",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "period": "2026-09",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 3.25
+        }
+      ],
+      "location": "成品库 C-02",
+      "owner": "本法人"
+    },
+    {
+      "id": "MV3-000002",
+      "document": "SHIP-202609-0002",
+      "batch": "FG20260901",
+      "item": "生物多糖A",
+      "qty": -2.15,
+      "type": "销售出库",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "period": "2026-09",
+      "ranges": [
+        {
+          "start": 3.25,
+          "end": 5.4
+        }
+      ],
+      "location": "成品库 C-02",
+      "owner": "本法人"
+    }
+  ],
+  "estimates": [],
+  "payables": [],
+  "receivables": [],
+  "funds": [],
+  "allocations": [],
+  "vouchers": [
+    {
+      "id": "JV3-000001",
+      "source": "SHIP-202609-0002",
+      "type": "销售成本",
+      "period": "2026-09",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-25",
+      "maker": "u1",
+      "amount": 8100,
+      "status": "待审核",
+      "lines": [
+        {
+          "id": "L1",
+          "summary": "销售成本",
+          "account": "6401 主营业务成本",
+          "aux": "华北食品配料有限公司",
+          "department": "",
+          "project": "",
+          "debit": 81,
+          "credit": 0,
+          "cashFlow": ""
+        },
+        {
+          "id": "L2",
+          "summary": "销售成本",
+          "account": "1405 库存商品",
+          "aux": "华北食品配料有限公司",
+          "department": "",
+          "project": "",
+          "debit": 0,
+          "credit": 81,
+          "cashFlow": ""
+        }
+      ],
+      "ruleVersion": null
+    }
+  ],
+  "reservations": [],
+  "genealogy": [
+    {
+      "from": "RM20260901",
+      "to": "FG20260901",
+      "qty": 200,
+      "source": "期初结转"
+    },
+    {
+      "from": "FG20260901",
+      "to": "华北食品配料有限公司",
+      "qty": 3.25,
+      "source": "SHIP-202609-0002"
+    },
+    {
+      "from": "FG20260901",
+      "to": "华北食品配料有限公司",
+      "qty": 2.15,
+      "source": "SHIP-202609-0002"
+    }
+  ],
+  "creditLimits": {
+    "华北食品配料有限公司": 10000000,
+    "华东生物科技有限公司": 10000000
+  },
+  "workOrders": {},
+  "costs": [],
+  "periods": {
+    "2026-09": {
+      "quantity": false,
+      "cost": false,
+      "closed": false
+    },
+    "2026-10": {},
+    "2026-11": {}
+  },
+  "published": [
+    {
+      "source": "BP-202609-0002",
+      "code": "BP",
+      "org": "示例化工生物 · 一工厂",
+      "fields": {
+        "主体名称": "东海原料供应有限公司",
+        "信用代码": "91610000MA00123456",
+        "角色标签": "供应商",
+        "证照有效期": "2027-12-31",
+        "账户版本": "V1"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "张经理",
+          "phone": "13800000000",
+          "bank": "工商银行",
+          "accountNo": "6222000000000000",
+          "version": "V1"
+        }
+      ],
+      "version": 1,
+      "status": "有效"
+    },
+    {
+      "source": "BP-202609-0003",
+      "code": "BP",
+      "org": "示例化工生物 · 一工厂",
+      "fields": {
+        "主体名称": "江南生物材料有限公司",
+        "信用代码": "91610000MA00123456",
+        "角色标签": "供应商",
+        "证照有效期": "2027-12-31",
+        "账户版本": "V1"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "张经理",
+          "phone": "13800000000",
+          "bank": "工商银行",
+          "accountNo": "6222000000000000",
+          "version": "V1"
+        }
+      ],
+      "version": 1,
+      "status": "有效"
+    },
+    {
+      "source": "BP-202609-0004",
+      "code": "BP",
+      "org": "示例化工生物 · 一工厂",
+      "fields": {
+        "主体名称": "华北食品配料有限公司",
+        "信用代码": "91610000MA00123456",
+        "角色标签": "客户",
+        "证照有效期": "2027-12-31",
+        "账户版本": "V1"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "张经理",
+          "phone": "13800000000",
+          "bank": "工商银行",
+          "accountNo": "6222000000000000",
+          "version": "V1"
+        }
+      ],
+      "version": 1,
+      "status": "有效"
+    },
+    {
+      "source": "BP-202609-0005",
+      "code": "BP",
+      "org": "示例化工生物 · 一工厂",
+      "fields": {
+        "主体名称": "华东生物科技有限公司",
+        "信用代码": "91610000MA00123456",
+        "角色标签": "客户",
+        "证照有效期": "2027-12-31",
+        "账户版本": "V1"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "name": "张经理",
+          "phone": "13800000000",
+          "bank": "工商银行",
+          "accountNo": "6222000000000000",
+          "version": "V1"
+        }
+      ],
+      "version": 1,
+      "status": "有效"
+    },
+    {
+      "source": "MD-202609-0002",
+      "code": "MD",
+      "org": "示例化工生物 · 一工厂",
+      "fields": {
+        "产品": "葡萄糖",
+        "用途": "食品配料",
+        "目标市场": "国内",
+        "基本单位": "kg",
+        "换算系数": 1,
+        "质量模板": "食品级质量标准 V1",
+        "批次规则": "日期＋生产序号",
+        "生效日期": "2026-09-25"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "unit": "kg",
+          "factor": 1,
+          "purpose": "库存计量"
+        }
+      ],
+      "version": 1,
+      "status": "有效"
+    },
+    {
+      "source": "MD-202609-0003",
+      "code": "MD",
+      "org": "示例化工生物 · 一工厂",
+      "fields": {
+        "产品": "玉米淀粉",
+        "用途": "食品配料",
+        "目标市场": "国内",
+        "基本单位": "kg",
+        "换算系数": 1,
+        "质量模板": "食品级质量标准 V1",
+        "批次规则": "日期＋生产序号",
+        "生效日期": "2026-09-25"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "unit": "kg",
+          "factor": 1,
+          "purpose": "库存计量"
+        }
+      ],
+      "version": 1,
+      "status": "有效"
+    },
+    {
+      "source": "MD-202609-0004",
+      "code": "MD",
+      "org": "示例化工生物 · 一工厂",
+      "fields": {
+        "产品": "生物多糖A",
+        "用途": "食品配料",
+        "目标市场": "国内",
+        "基本单位": "kg",
+        "换算系数": 1,
+        "质量模板": "食品级质量标准 V1",
+        "批次规则": "日期＋生产序号",
+        "生效日期": "2026-09-25"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "unit": "kg",
+          "factor": 1,
+          "purpose": "库存计量"
+        }
+      ],
+      "version": 1,
+      "status": "有效"
+    },
+    {
+      "source": "MD-202609-0005",
+      "code": "MD",
+      "org": "示例化工生物 · 一工厂",
+      "fields": {
+        "产品": "生物多糖B",
+        "用途": "食品配料",
+        "目标市场": "国内",
+        "基本单位": "kg",
+        "换算系数": 1,
+        "质量模板": "食品级质量标准 V1",
+        "批次规则": "日期＋生产序号",
+        "生效日期": "2026-09-25"
+      },
+      "lines": [
+        {
+          "id": "L1",
+          "unit": "kg",
+          "factor": 1,
+          "purpose": "库存计量"
+        }
+      ],
+      "version": 1,
+      "status": "有效"
+    }
+  ],
+  "receipts": [],
+  "effects": [],
+  "equipment": [
+    {
+      "id": "发酵罐 T-01",
+      "clean": true,
+      "state": "可预约"
+    },
+    {
+      "id": "发酵罐 T-02",
+      "clean": false,
+      "state": "待清洗"
+    }
+  ],
+  "recalls": [],
+  "domainVersion": 3,
+  "organization": "示例化工生物 · 一工厂",
+  "configuration": [
+    {
+      "id": "CFG-000001",
+      "type": "organization",
+      "key": "default",
+      "name": "示例化工生物主账簿",
+      "content": {
+        "organization": "示例化工生物 · 一工厂",
+        "book": "主账簿",
+        "currency": "CNY",
+        "period": "2026-09"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000002",
+      "type": "department",
+      "key": "FERMENT",
+      "name": "发酵车间",
+      "content": {
+        "code": "FERMENT",
+        "name": "发酵车间",
+        "costCenter": "制造中心",
+        "parent": "一工厂"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000003",
+      "type": "warehouse",
+      "key": "RM",
+      "name": "原料库",
+      "content": {
+        "code": "RM",
+        "name": "原料库",
+        "locations": [
+          "原料库 A-01",
+          "待检区 A-02"
+        ],
+        "quarantineLocations": [
+          "待检区 A-02"
+        ],
+        "owner": "本法人"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000004",
+      "type": "warehouse",
+      "key": "FG",
+      "name": "成品库",
+      "content": {
+        "code": "FG",
+        "name": "成品库",
+        "locations": [
+          "成品库 C-02",
+          "退货待检区"
+        ],
+        "quarantineLocations": [
+          "退货待检区"
+        ],
+        "owner": "本法人"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000005",
+      "type": "unit",
+      "key": "*:kg",
+      "name": "kg → kg",
+      "content": {
+        "item": "*",
+        "unit": "kg",
+        "base": "kg",
+        "factor": 1,
+        "precision": 6
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000006",
+      "type": "unit",
+      "key": "*:t",
+      "name": "t → kg",
+      "content": {
+        "item": "*",
+        "unit": "t",
+        "base": "kg",
+        "factor": 1000,
+        "precision": 6
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000007",
+      "type": "unit",
+      "key": "*:g",
+      "name": "g → kg",
+      "content": {
+        "item": "*",
+        "unit": "g",
+        "base": "kg",
+        "factor": 0.001,
+        "precision": 6
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000008",
+      "type": "unit",
+      "key": "葡萄糖:袋",
+      "name": "葡萄糖包装规格",
+      "content": {
+        "item": "葡萄糖",
+        "unit": "袋",
+        "base": "kg",
+        "factor": 25,
+        "precision": 6
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000009",
+      "type": "unit",
+      "key": "玉米淀粉:袋",
+      "name": "玉米淀粉包装规格",
+      "content": {
+        "item": "玉米淀粉",
+        "unit": "袋",
+        "base": "kg",
+        "factor": 25,
+        "precision": 6
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000010",
+      "type": "unit",
+      "key": "生物多糖A:袋",
+      "name": "生物多糖A包装规格",
+      "content": {
+        "item": "生物多糖A",
+        "unit": "袋",
+        "base": "kg",
+        "factor": 25,
+        "precision": 6
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000011",
+      "type": "unit",
+      "key": "生物多糖B:袋",
+      "name": "生物多糖B包装规格",
+      "content": {
+        "item": "生物多糖B",
+        "unit": "袋",
+        "base": "kg",
+        "factor": 20,
+        "precision": 6
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000012",
+      "type": "account",
+      "key": "1002",
+      "name": "1002 银行存款",
+      "content": {
+        "code": "1002",
+        "name": "银行存款",
+        "category": "资产",
+        "direction": "借",
+        "auxiliary": "可选"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000013",
+      "type": "account",
+      "key": "1122",
+      "name": "1122 应收账款",
+      "content": {
+        "code": "1122",
+        "name": "应收账款",
+        "category": "资产",
+        "direction": "借",
+        "auxiliary": "客商"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000014",
+      "type": "account",
+      "key": "1123",
+      "name": "1123 预付账款",
+      "content": {
+        "code": "1123",
+        "name": "预付账款",
+        "category": "资产",
+        "direction": "借",
+        "auxiliary": "可选"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000015",
+      "type": "account",
+      "key": "1131",
+      "name": "1131 合同资产",
+      "content": {
+        "code": "1131",
+        "name": "合同资产",
+        "category": "资产",
+        "direction": "借",
+        "auxiliary": "可选"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000016",
+      "type": "account",
+      "key": "122101",
+      "name": "122101 待核对客户退款",
+      "content": {
+        "code": "122101",
+        "name": "待核对客户退款",
+        "category": "资产",
+        "direction": "借",
+        "auxiliary": "可选"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000017",
+      "type": "account",
+      "key": "1403",
+      "name": "1403 原材料",
+      "content": {
+        "code": "1403",
+        "name": "原材料",
+        "category": "资产",
+        "direction": "借",
+        "auxiliary": "可选"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000018",
+      "type": "account",
+      "key": "1405",
+      "name": "1405 库存商品",
+      "content": {
+        "code": "1405",
+        "name": "库存商品",
+        "category": "资产",
+        "direction": "借",
+        "auxiliary": "可选"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000019",
+      "type": "account",
+      "key": "1601",
+      "name": "1601 固定资产",
+      "content": {
+        "code": "1601",
+        "name": "固定资产",
+        "category": "资产",
+        "direction": "借",
+        "auxiliary": "可选"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000020",
+      "type": "account",
+      "key": "1602",
+      "name": "1602 累计折旧",
+      "content": {
+        "code": "1602",
+        "name": "累计折旧",
+        "category": "资产",
+        "direction": "贷",
+        "auxiliary": "可选"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000021",
+      "type": "account",
+      "key": "1603",
+      "name": "1603 固定资产减值准备",
+      "content": {
+        "code": "1603",
+        "name": "固定资产减值准备",
+        "category": "资产",
+        "direction": "贷",
+        "auxiliary": "可选"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000022",
+      "type": "account",
+      "key": "1604",
+      "name": "1604 在建工程",
+      "content": {
+        "code": "1604",
+        "name": "在建工程",
+        "category": "资产",
+        "direction": "借",
+        "auxiliary": "可选"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000023",
+      "type": "account",
+      "key": "220201",
+      "name": "220201 应付暂估",
+      "content": {
+        "code": "220201",
+        "name": "应付暂估",
+        "category": "负债",
+        "direction": "贷",
+        "auxiliary": "可选"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000024",
+      "type": "account",
+      "key": "220202",
+      "name": "220202 应付货款",
+      "content": {
+        "code": "220202",
+        "name": "应付货款",
+        "category": "负债",
+        "direction": "贷",
+        "auxiliary": "客商"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000025",
+      "type": "account",
+      "key": "2202",
+      "name": "2202 应付账款",
+      "content": {
+        "code": "2202",
+        "name": "应付账款",
+        "category": "负债",
+        "direction": "贷",
+        "auxiliary": "客商"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000026",
+      "type": "account",
+      "key": "2203",
+      "name": "2203 合同负债",
+      "content": {
+        "code": "2203",
+        "name": "合同负债",
+        "category": "负债",
+        "direction": "贷",
+        "auxiliary": "可选"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000027",
+      "type": "account",
+      "key": "222101",
+      "name": "222101 进项税额",
+      "content": {
+        "code": "222101",
+        "name": "进项税额",
+        "category": "资产",
+        "direction": "借",
+        "auxiliary": "可选"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000028",
+      "type": "account",
+      "key": "222102",
+      "name": "222102 销项税额",
+      "content": {
+        "code": "222102",
+        "name": "销项税额",
+        "category": "负债",
+        "direction": "贷",
+        "auxiliary": "可选"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000029",
+      "type": "account",
+      "key": "4001",
+      "name": "4001 实收资本",
+      "content": {
+        "code": "4001",
+        "name": "实收资本",
+        "category": "权益",
+        "direction": "贷",
+        "auxiliary": "可选"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000030",
+      "type": "account",
+      "key": "4103",
+      "name": "4103 本年利润",
+      "content": {
+        "code": "4103",
+        "name": "本年利润",
+        "category": "权益",
+        "direction": "贷",
+        "auxiliary": "可选"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000031",
+      "type": "account",
+      "key": "5001",
+      "name": "5001 生产成本",
+      "content": {
+        "code": "5001",
+        "name": "生产成本",
+        "category": "成本",
+        "direction": "借",
+        "auxiliary": "可选"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000032",
+      "type": "account",
+      "key": "6001",
+      "name": "6001 主营业务收入",
+      "content": {
+        "code": "6001",
+        "name": "主营业务收入",
+        "category": "损益",
+        "direction": "贷",
+        "auxiliary": "可选"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000033",
+      "type": "account",
+      "key": "6401",
+      "name": "6401 主营业务成本",
+      "content": {
+        "code": "6401",
+        "name": "主营业务成本",
+        "category": "损益",
+        "direction": "借",
+        "auxiliary": "可选"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000034",
+      "type": "account",
+      "key": "6602",
+      "name": "6602 管理费用",
+      "content": {
+        "code": "6602",
+        "name": "管理费用",
+        "category": "损益",
+        "direction": "借",
+        "auxiliary": "可选"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000035",
+      "type": "posting",
+      "key": "RCV:采购暂估",
+      "name": "采购实收暂估",
+      "content": {
+        "debit": "1403 原材料",
+        "credit": "220201 应付暂估",
+        "autoReview": false
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000036",
+      "type": "costing",
+      "key": "default",
+      "name": "演练成本政策",
+      "content": {
+        "inventory": "批次实际成本",
+        "wip": "分项约当",
+        "materialCompletion": 1,
+        "processingCompletion": 0.5,
+        "joint": "相对售价"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000037",
+      "type": "approval",
+      "key": "default",
+      "name": "单据审批与职责分离",
+      "content": {
+        "reviewer": "u2",
+        "threshold": 0,
+        "makerCannotReview": true,
+        "steps": [
+          "u2"
+        ]
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000038",
+      "type": "quality",
+      "key": "default",
+      "name": "按批次与用途控制",
+      "content": {
+        "releasedOnly": true,
+        "expiryRequired": false,
+        "market": "国内",
+        "sampling": "按受控标准",
+        "ruleSource": "原型演练"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000039",
+      "type": "template",
+      "key": "default",
+      "name": "标准单据模板",
+      "content": {
+        "title": "示例化工生物业务单据",
+        "columns": [
+          "物料",
+          "数量",
+          "单位",
+          "单价"
+        ],
+        "footer": "经办 / 复核 / 日期",
+        "customFields": []
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000040",
+      "type": "interface",
+      "key": "U8",
+      "name": "U8模拟映射",
+      "content": {
+        "source": "ERP",
+        "target": "U8",
+        "writer": "ERP",
+        "mode": "模拟",
+        "key": "事件ID",
+        "version": "对象版本"
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000041",
+      "type": "dictionary",
+      "key": "inventory",
+      "name": "库存业务类别",
+      "content": {
+        "values": [
+          "采购入库",
+          "生产领料",
+          "生产退料",
+          "完工入库",
+          "销售出库",
+          "销售退回",
+          "调拨",
+          "盘点调整",
+          "其他收发"
+        ]
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    },
+    {
+      "id": "CFG-000042",
+      "type": "seed",
+      "key": "default",
+      "name": "菌种代次演练规则",
+      "content": {
+        "maxGeneration": 5,
+        "evidenceRequired": true
+      },
+      "version": 1,
+      "status": "有效",
+      "effective": "2026-01-01",
+      "org": "示例化工生物 · 一工厂",
+      "maker": "u5",
+      "reviewer": "u2",
+      "publisher": "u5",
+      "evidence": "原型演练配置；正式启用前须企业确认",
+      "history": []
+    }
+  ],
+  "configRuns": [],
+  "holds": [],
+  "invoices": [],
+  "invoiceMatches": [],
+  "valueEvents": [],
+  "cashEvents": [],
+  "assetCards": [],
+  "assetEvents": [],
+  "costRuns": [],
+  "interfaceEvents": [],
+  "prepayments": [],
+  "salesInvoices": [],
+  "matchReversals": [],
+  "openingStocks": [
+    {
+      "id": "RM20260901",
+      "item": "葡萄糖",
+      "qty": 500,
+      "unit": "kg",
+      "location": "原料库 A-01",
+      "org": "示例化工生物 · 一工厂",
+      "quality": "已放行",
+      "freeze": 0,
+      "cost": 1000000
+    },
+    {
+      "id": "FG20260901",
+      "item": "生物多糖A",
+      "qty": 200,
+      "unit": "kg",
+      "location": "成品库 C-02",
+      "org": "示例化工生物 · 一工厂",
+      "quality": "已放行",
+      "freeze": 0,
+      "cost": 300000
+    }
+  ],
+  "openingPeriod": "2026-09",
+  "openingLedger": [
+    {
+      "account": "1403 原材料",
+      "debit": 1000000,
+      "credit": 0,
+      "aux": "RM20260901",
+      "org": "示例化工生物 · 一工厂"
+    },
+    {
+      "account": "1405 库存商品",
+      "debit": 300000,
+      "credit": 0,
+      "aux": "FG20260901",
+      "org": "示例化工生物 · 一工厂"
+    },
+    {
+      "account": "4001 实收资本",
+      "debit": 0,
+      "credit": 1300000,
+      "aux": "期初",
+      "org": "示例化工生物 · 一工厂"
+    }
+  ],
+  "sequences": {
+    "CFG": 42,
+    "MV3": 2,
+    "JV3": 1,
+    "STOCKVALUE": 1,
+    "DL": 2,
+    "DELIVERY": 1,
+    "EV3": 1
+  },
+  "accessDate": "2026-09-30",
+  "stockValueChanges": [
+    {
+      "id": "STOCKVALUE-000001",
+      "source": "SHIP-202609-0002",
+      "period": "2026-09",
+      "org": "示例化工生物 · 一工厂",
+      "batch": "FG20260901",
+      "item": "生物多糖A",
+      "amount": -8100,
+      "qty": -5.4
+    }
+  ],
+  "contracts": [
+    {
+      "id": "CTR-202609-0002",
+      "source": "CTR-202609-0002",
+      "key": "CTR-202609-0002",
+      "number": "AUD-CTR-202609-0002",
+      "name": "独立样本合同",
+      "version": 1,
+      "previous": null,
+      "org": "示例化工生物 · 一工厂",
+      "direction": "销售",
+      "party": "华北食品配料有限公司",
+      "currency": "USD",
+      "exchange": 7.13,
+      "effective": "2026-09-19",
+      "expires": "2026-12-31",
+      "control": "数量及金额",
+      "terms": {
+        "payment": "验收后37日",
+        "quality": "含量每偏离0.4%按约定复核",
+        "purpose": "食品原料",
+        "change": ""
+      },
+      "lines": [
+        {
+          "id": "A",
+          "item": "生物多糖A",
+          "spec": "食品专用A",
+          "unit": "kg",
+          "qty": 8.6,
+          "price": 31.27,
+          "tax": 9,
+          "limit": 500,
+          "due": "2026-10-13",
+          "unitFactor": 1,
+          "unitRule": "CFG-000005",
+          "unitVersion": 1
+        },
+        {
+          "id": "B",
+          "item": "生物多糖A",
+          "spec": "食品专用B",
+          "unit": "kg",
+          "qty": 5.15,
+          "price": 13.19,
+          "tax": 9,
+          "limit": 200,
+          "due": "2026-10-13",
+          "unitFactor": 1,
+          "unitRule": "CFG-000005",
+          "unitVersion": 1
+        }
+      ],
+      "signatures": {
+        "ours": "2026-09-18",
+        "theirs": "2026-09-18",
+        "evidence": "AUD扫描件SHA-37",
+        "attachments": [
+          {
+            "id": "ATT-AUD",
+            "name": "signed.txt",
+            "data": "data:text/plain;base64,QVVE",
+            "size": 3,
+            "scope": "签署证据"
+          }
+        ],
+        "actor": "u3"
+      },
+      "impact": [],
+      "signedContent": "{\"key\":\"CTR-202609-0002\",\"number\":\"AUD-CTR-202609-0002\",\"name\":\"独立样本合同\",\"version\":1,\"previous\":null,\"org\":\"示例化工生物 · 一工厂\",\"direction\":\"销售\",\"party\":\"华北食品配料有限公司\",\"currency\":\"USD\",\"exchange\":7.13,\"effective\":\"2026-09-19\",\"expires\":\"2026-12-31\",\"control\":\"数量及金额\",\"terms\":{\"payment\":\"验收后37日\",\"quality\":\"含量每偏离0.4%按约定复核\",\"purpose\":\"食品原料\",\"change\":\"\"},\"lines\":[{\"id\":\"A\",\"item\":\"生物多糖A\",\"spec\":\"食品专用A\",\"unit\":\"kg\",\"qty\":8.6,\"price\":31.27,\"tax\":9,\"limit\":500,\"due\":\"2026-10-13\",\"unitFactor\":1,\"unitRule\":\"CFG-000005\",\"unitVersion\":1},{\"id\":\"B\",\"item\":\"生物多糖A\",\"spec\":\"食品专用B\",\"unit\":\"kg\",\"qty\":5.15,\"price\":13.19,\"tax\":9,\"limit\":200,\"due\":\"2026-10-13\",\"unitFactor\":1,\"unitRule\":\"CFG-000005\",\"unitVersion\":1}],\"signatures\":{\"ours\":\"2026-09-18\",\"theirs\":\"2026-09-18\",\"evidence\":\"AUD扫描件SHA-37\",\"attachments\":[{\"id\":\"ATT-AUD\",\"name\":\"signed.txt\",\"data\":\"data:text/plain;base64,QVVE\",\"size\":3,\"scope\":\"签署证据\"}],\"actor\":\"u3\"}}"
+    }
+  ],
+  "salesRequests": {
+    "MULTI-DEL-SHIP-202609-0002-1": "{\"action\":\"delivery\",\"payload\":{\"requestId\":\"MULTI-DEL-SHIP-202609-0002-1\",\"shipment\":\"SHIP-202609-0002\",\"date\":\"2026-09-26\",\"evidence\":\"独立多行签收1\",\"org\":\"示例化工生物 · 一工厂\",\"lines\":[{\"sourceLine\":\"A\",\"qty\":1.37},{\"sourceLine\":\"B\",\"qty\":0.83}]}}"
+  },
+  "deliveries": [
+    {
+      "id": "DELIVERY-000001",
+      "request": "MULTI-DEL-SHIP-202609-0002-1",
+      "fingerprint": "{\"requestId\":\"MULTI-DEL-SHIP-202609-0002-1\",\"shipment\":\"SHIP-202609-0002\",\"date\":\"2026-09-26\",\"evidence\":\"独立多行签收1\",\"org\":\"示例化工生物 · 一工厂\",\"lines\":[{\"sourceLine\":\"A\",\"qty\":1.37},{\"sourceLine\":\"B\",\"qty\":0.83}]}",
+      "shipment": "SHIP-202609-0002",
+      "order": "SO-202609-0002",
+      "customer": "华北食品配料有限公司",
+      "org": "示例化工生物 · 一工厂",
+      "date": "2026-09-26",
+      "period": "2026-09",
+      "evidence": "独立多行签收1",
+      "lines": [
+        {
+          "id": "DL-000001",
+          "sourceLine": "A",
+          "batch": "FG20260901",
+          "item": "生物多糖A",
+          "qty": 1.37,
+          "net": 30545
+        },
+        {
+          "id": "DL-000002",
+          "sourceLine": "B",
+          "batch": "FG20260901",
+          "item": "生物多糖A",
+          "qty": 0.83,
+          "net": 7806
+        }
+      ],
+      "net": 38351,
+      "recognized": 0,
+      "status": "已签收"
+    }
+  ]
+}

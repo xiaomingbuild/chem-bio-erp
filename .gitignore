@@ -1,0 +1,39 @@
+# Dependencies and generated builds
+node_modules/
+prototype/dist/
+prototype/public/review/
+prototype/.v13-dist-before-delivery/
+prototype/dist-*-staging/
+
+# Local OS / editor / test files
+.DS_Store
+*.log
+__pycache__/
+*.py[cod]
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local-only files
+qa/
+coverage/
+版本管理说明.md
+scripts/check_flows.py
+scripts/render_flows.py
+scripts/generate_flows.py
+scripts/final-check.py
+scripts/repair_sources.py
+prototype/模拟模型说明.md
+prototype/src/engine.mjs
+prototype/tests/engine.test.mjs
+prototype/tests/module-smoke.mjs
+prototype/tests/browser.mjs
+prototype/tests/visual.mjs
+
+# Local browser verification output
+.playwright-cli/
+output/playwright/
